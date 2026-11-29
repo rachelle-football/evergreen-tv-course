@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
-<title>My First Apps</title>
+<title>Build My First App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -438,7 +438,7 @@ img.fprev{background:var(--paper)}
 @media (max-width:700px){.bug small{display:none}.step .t{display:none}.clock .lbl{display:none}body{font-size:17px}.lead{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---- Chapter 10 · my first apps ---- */
+/* ---- Chapter 9 · build my first app ---- */
 .missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .mis{border:2px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;display:grid;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.mis .mic{font-size:38px}.mis b{font-size:19px}.mis small{color:var(--muted);font-size:15px}
 .mis[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
@@ -461,7 +461,7 @@ img.fprev{background:var(--paper)}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 10: My First Apps</small></span></div>
+    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 9: Build My First App</small></span></div>
     <div class="clock" aria-live="off">
       <span class="lbl muted">Segment time</span><b id="clock">05:00</b>
       <button class="ghost" id="clockBtn" type="button">Start</button>
@@ -471,49 +471,76 @@ img.fprev{background:var(--paper)}
 <main class="wrap" id="stage">
 
 <!-- 1 le conjugueur -->
-<section class="seg" id="seg-1" data-min="40" data-title="Le Conjugueur" data-period="1">
+<section class="seg" id="seg-1" data-min="45" data-title="Le Conjugueur" data-period="1">
   <div class="lower"><div class="no">01</div><div class="name"><h2>Le Conjugueur</h2><p>Invention 1 · Ma première application · Français</p></div></div>
 
   <div class="card" style="margin-bottom:14px">
     <span class="tag">Ta mission</span>
     <p class="lead" style="margin:8px 0 10px">Crée une petite application qui aide un camarade à conjuguer un verbe. Il doit pouvoir essayer seul, demander un indice et corriger sa réponse. <b>C’est toi qui choisis les verbes et qui écris le premier indice.</b></p>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
-      <span class="cpill g">1 · Remplis les 3 cases</span><span class="cpill y">2 · Copie ton prompt</span><span class="cpill r">3 · Colle-le dans ChatGPT ou Gemini</span><span class="cpill g">4 · Teste ton piège</span>
+      <span class="cpill g">1 · Choisis tes verbes</span><span class="cpill g">2 · Écris ton indice</span><span class="cpill g">3 · Invente ton test piège</span><span class="cpill y">4 · Copie ton prompt</span><span class="cpill r">5 · Colle le code et teste</span><span class="cpill g">6 · Enregistre la Version 1</span>
     </div>
   </div>
 
   <div class="grid" style="grid-template-columns:1fr;gap:12px">
-    <div class="card"><label for="cj1"><span class="tag">Case 1 · Mes trois verbes</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Choisis un verbe de chaque groupe.</p></label>
-      <input class="cjin" id="cj1" placeholder="manger · finir · prendre" autocomplete="off"></div>
-    <div class="card"><label for="cj2"><span class="tag">Case 2 · Mon premier indice</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Écris ce que tu dirais à un camarade bloqué.</p></label>
-      <textarea class="cjin" id="cj2" rows="3" placeholder="Pour manger au présent avec nous, enlève -er. Garde le g, ajoute un e pour garder le son de « girafe », puis ajoute -ons."></textarea></div>
-    <div class="card"><label for="cj3"><span class="tag">Case 3 · Mon test piège</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Invente une erreur que ton application devra repérer.</p></label>
-      <textarea class="cjin" id="cj3" rows="2" placeholder="Pour « nous + manger », mon application doit refuser « mangons »."></textarea></div>
+    <div class="card"><span class="tag">Case 1 · Mes trois verbes</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Choisis un verbe de chaque groupe.</p>
+      <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px" id="verbs"></div></div>
+    <div class="card"><span class="tag">Case 2 · Mon premier indice</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Choisis le verbe et le pronom de ton exercice.</p>
+      <div class="row" id="pick" style="gap:8px;flex-wrap:wrap"></div>
+      <p class="big2" id="ex" style="font-size:24px;margin:12px 0 4px"></p>
+      <p style="margin:0 0 8px"><b>Quel indice aiderait ton camarade à trouver la réponse ?</b></p>
+      <textarea id="cj2" class="cjin" rows="3" placeholder="Pour manger au présent avec nous, enlève -er. Garde le g, ajoute un e pour garder le son de « girafe », puis ajoute -ons."></textarea></div>
+    <div class="card"><span class="tag">Case 3 · Mon test piège</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Pour le même verbe et le même pronom : la bonne réponse, et l’erreur que ton application devra refuser. Ces informations sont pour toi, le constructeur ; le joueur voit seulement l’exercice.</p>
+      <div class="grid g2"><label><span class="muted" style="font-size:14px">La bonne réponse</span><input id="cj3a" class="cjin" placeholder="mangeons"></label><label><span class="muted" style="font-size:14px">L’erreur prévue</span><input id="cj3b" class="cjin" placeholder="mangons"></label></div>
+      <p class="fb" id="trap" style="margin:8px 0 0"></p></div>
   </div>
 
   <div class="row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 10px">
     <button class="btn" id="cjCopy" type="button">📋 Copier mon prompt</button>
-    <span class="muted" style="font-size:15px" id="cjMsg">Les trois cases doivent être remplies.</span>
+    <span class="muted" style="font-size:15px" id="cjMsg"></span>
   </div>
-
   <div class="card">
     <span class="tag">Mon prompt (se remplit tout seul)</span>
-    <div class="codebox" id="cjOut" style="margin-top:10px"></div>
-    <p class="note">Les parties <b>en jaune</b> viennent de tes cases. Le reste est prêt : rôle, tâche, contexte, format de sortie, comme au chapitre 4.</p>
+    <div class="codebox" id="cjOut" style="margin-top:10px;max-height:340px;overflow:auto"></div>
+    <p class="note">Les parties <b>en jaune</b> viennent de tes cases. Le reste est prêt : rôle, tâche, contexte, format de sortie, comme au chapitre 4. Colle-le dans ChatGPT ou Gemini.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px"><span class="tag">Colle ton code</span>
+    <p class="muted" style="margin:4px 0 0;font-size:15px">Copie tout le code que l’IA te donne, de <code>&lt;!doctype html&gt;</code> à <code>&lt;/html&gt;</code>.</p>
+    <textarea id="code" class="codein" rows="6" placeholder="Colle le code ici" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="run" type="button">▶ Tester mon application</button><span class="muted" id="runMsg" style="font-size:15px"></span></div>
+    <iframe id="box" class="runbox" title="Mon application" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+  </div>
+
+  <div class="card" style="margin-top:14px"><span class="tag">Mes 3 tests</span>
+    <p class="lead" style="margin:6px 0 10px">Joue avec ton application ci-dessus, puis note le résultat de chaque test.</p>
+    <div class="tests" id="tests"></div>
+    <p class="fb" id="testMsg" style="margin:10px 0 0"></p>
   </div>
 
   <div class="grid g2" style="margin-top:14px;align-items:start">
-    <div class="card idea"><span class="tag">Après avoir collé</span><ol style="margin:8px 0 0 18px;padding:0"><li>Lis le code que l’IA te donne. Trouve <b>tes</b> verbes dedans.</li><li>Ouvre l’application et essaie ton test piège.</li><li>Si elle accepte « mangons », dis-lui : <i>« Mon test piège a échoué, corrige. »</i></li></ol></div>
-    <div class="card"><span class="tag">Preuve pour mon portfolio</span><p style="margin:8px 0 0">Une capture d’écran de l’application + une phrase : <i>« Mon application refuse "mangons" parce que… »</i></p></div>
+    <div class="card"><span class="tag">Enregistrer la Version 1</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Ton application va dans ton dossier. Au chapitre 10, un camarade la testera et tu feras la Version 2.</p><div id="saveApp"></div></div>
+    <div class="card"><span class="tag">Dernière étape · sur ma page</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Ajoute le bouton <b>« Essayer mon application »</b> à la page que tu as faite au chapitre 8.</p><div id="addBtn"></div></div>
   </div>
+  <div class="card idea" style="margin-top:14px"><span class="tag">Si l’application ne marche pas</span><p style="margin:6px 0 0">Dis à l’IA ce que tu as vu : <i>« Mon test piège a échoué : l’application accepte "<span id="wrongEcho">…</span>". Corrige et redonne tout le fichier. »</i> Puis colle le nouveau code.</p></div>
+  <div id="badge" style="margin-top:14px"></div>
 </section>
 
 </main>
 <style>
 .cpill{display:inline-block;border-radius:999px;padding:6px 12px;font:700 14px/1.2 var(--mono);border:1px solid transparent}
 .cpill.g{background:var(--green-soft);color:var(--green)}.cpill.y{background:var(--gold-soft);color:var(--gold)}.cpill.r{background:var(--onair-soft);color:var(--onair)}
-.cjin{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.cjin{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.codein{width:100%;font:14px/1.5 var(--mono);background:#13221C;color:#E8F0EB;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}
+.runbox{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
 #cjOut .u{color:#FFD166}#cjOut .ph{color:#9BB0A5}
+.vg{display:grid;gap:4px}.vg b{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.vg select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+.pbtn{font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}.pbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tests{display:grid;gap:8px}.test{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}.test.ok{background:var(--green-soft);border-color:var(--green)}.test.no{background:var(--onair-soft);border-color:var(--onair)}
+.test .q{font-weight:700}.test .d{display:block;font-weight:400;color:var(--muted);font-size:14px}.test .yn{display:flex;gap:6px}
+.fmsg{margin:8px 0 0;font-weight:700}.fmsg.ok{color:var(--green)}.fmsg.bad{color:var(--onair)}
+.badgewin{display:flex;gap:14px;align-items:center;background:var(--gold-soft);border-radius:14px;padding:14px 18px}.badgewin .bi{font-size:40px}.badgewin b{display:block;font-family:var(--display)}
+@media (max-width:700px){#verbs{grid-template-columns:1fr!important}}
 </style>
 <nav class="rail" aria-label="Lesson segments">
   <div class="wrap">
@@ -595,7 +622,7 @@ window.PICKINDS = {
   inside:{label:"Inside view", help:"Step inside your design and look around.", camera:"from inside, looking out of a window", extra:"seen from inside, with lots of detail"}
 };
 window.F = (function(){
-const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 15:8, 18:9, 17:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
+const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 18:8, 17:9, 19:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
 const el = (t, a, ...k) => { const e = document.createElement(t); if (a) for (const n in a){ if (n.startsWith("on")) e.addEventListener(n.slice(2), a[n]); else if (n === "class") e.className = a[n]; else if (a[n] != null) e.setAttribute(n, a[n]); } k.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
 const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
 const ready = () => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", () => r(), {once:true}));
@@ -670,7 +697,7 @@ function slotBox(box, s, onDone){
 function plan(){
   const kinds = ["big"], K = window.PICKINDS || {};
   return kinds.map(k => ({slot:k, label:k === "big" ? "My Advertisement Poster" : (K[k] && K[k].label) || k, ch:11, accept:"image/*"})).concat([
-    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}, {slot:"site", label:"My website", ch:18, accept:".html,text/html"}]);
+    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"site", label:"My page", ch:18, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:17, accept:".html,text/html"}, {slot:"page", label:"My app · Version 2", ch:19, accept:".html,text/html"}]);
 }
 function folder(box, now){
   async function draw(){
@@ -887,35 +914,105 @@ window.X = (function(){
 (function(){
 const {$, el, store, copy} = K;
 K.init("ch17"); X.setup();
-const done = X.prog(1);
-const T = (v, h, p) => `Rôle : Tu es un développeur web qui aide un élève de 7e (EB7) à créer sa première application.
+const done = X.prog(3);
+const F = window.F;
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[c]));
 
-Tâche : Écris une seule page HTML (HTML + CSS + JavaScript dans un seul fichier) : une application qui aide un camarade à conjuguer un verbe au présent.
+/* ---------- the builder's choices ---------- */
+const GROUPS = [["1er groupe (-er)", ["manger", "jouer", "chanter", "parler", "regarder", "dessiner", "nager", "commencer"]], ["2e groupe (-ir)", ["finir", "choisir", "grandir", "réussir", "réfléchir", "obéir"]], ["3e groupe", ["prendre", "faire", "aller", "voir", "lire", "écrire", "venir", "dire"]]];
+const PRON = ["je", "tu", "il / elle", "nous", "vous", "ils / elles"];
+const S = Object.assign({v:["", "", ""], hv:"", hp:"nous", hint:"", right:"", wrong:"", prompt:false, code:"", tests:[null, null, null]}, store.get("conj") || {});
+const save = () => store.set("conj", S);
+const verbs = () => S.v.filter(Boolean);
+const hv = () => S.hv && verbs().includes(S.hv) ? S.hv : verbs()[0] || "";
+
+$("#verbs").replaceChildren(...GROUPS.map(([g, list], i) => el("label", {class:"vg"}, el("b", null, g), el("select", {"aria-label":g, onchange:e => { S.v[i] = e.target.value; save(); render(); }}, el("option", {value:""}, "— choisis un verbe —"), ...list.map(v => el("option", {value:v, selected:S.v[i] === v ? "" : null}, v))))));
+$("#cj2").value = S.hint; $("#cj2").addEventListener("input", e => { S.hint = e.target.value; save(); render(); });
+$("#cj3a").value = S.right; $("#cj3a").addEventListener("input", e => { S.right = e.target.value.trim(); save(); render(); });
+$("#cj3b").value = S.wrong; $("#cj3b").addEventListener("input", e => { S.wrong = e.target.value.trim(); save(); render(); });
+
+const T = () => `Rôle : Tu es un développeur web qui aide un élève de 7e (EB7) à créer sa première application.
+
+Tâche : Écris une seule page HTML (HTML + CSS + JavaScript dans un seul fichier) : une application qui aide un camarade à conjuguer un verbe au présent de l’indicatif.
 
 Contexte :
-- Les verbes de mon application : ${v}.
-- L’élève choisit un verbe et un pronom, tape sa réponse et clique « Vérifier ».
-- Bouton « Indice » : le premier indice est écrit par moi, utilise-le tel quel : « ${h} »
-- Si la réponse est fausse, l’application le dit gentiment et laisse réessayer.
-- Mon test piège : ${p}
+- Les verbes de mon application : \u0001.
+- Le joueur choisit un verbe parmi ces trois et un pronom (je, tu, il/elle, nous, vous, ils/elles), tape sa réponse et clique « Vérifier ».
+- Si la réponse est juste : un message gentil. Si elle est fausse : un message gentil et le joueur peut réessayer.
+- Bouton « Indice » : l’indice reste caché jusqu’à ce que le joueur le demande, et il disparaît quand le joueur change de verbe ou de pronom.
+- Pour « \u0002 (\u0003) », utilise exactement mon indice : « \u0004 »
+- Pour les autres verbes et pronoms, écris toi-même un indice court du même style.
+- Mon test piège : pour « \u0002 (\u0003) », la bonne réponse est « \u0005 » et l’application doit refuser « \u0006 ».
 
 Format de sortie :
-- Le code complet dans un seul bloc, prêt à copier dans un fichier .html.
-- Ensuite, 3 lignes qui m’expliquent où sont mes verbes, mon indice et mon test dans le code.
-- Pas d’image, pas de connexion internet, en français.`;
-const F = ["cj1", "cj2", "cj3"], saved = store.get("conj") || {};
-F.forEach(id => { $("#" + id).value = saved[id] || ""; });
-const vals = () => F.map(id => $("#" + id).value.trim());
-const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[c]));
-const hl = (s, ph) => s ? `<span class="u">${esc(s)}</span>` : `<span class="ph">[${ph}]</span>`;
+- Le code complet dans un seul bloc, prêt à copier dans un fichier .html, en français, sans image et sans connexion internet.
+- Ensuite, 3 lignes qui m’expliquent où sont mes verbes, mon indice et mon test piège dans le code.`;
+const fill = (t, f) => t.replace("\u0001", f(verbs().join(", "), "mes trois verbes")).replace(/\u0002/g, f(S.hp, "pronom")).replace(/\u0003/g, f(hv(), "verbe")).replace("\u0004", f(S.hint.trim(), "mon premier indice")).replace("\u0005", f(S.right, "la bonne réponse")).replace("\u0006", f(S.wrong, "l’erreur prévue"));
+const ready = () => verbs().length === 3 && S.hint.trim() && S.right && S.wrong && S.hp;
+
 function render(){
-  const [v, h, p] = vals();
-  $("#cjOut").innerHTML = esc(T("\u0001", "\u0002", "\u0003")).replace("\u0001", hl(v, "mes trois verbes")).replace("\u0002", hl(h, "mon premier indice")).replace("\u0003", hl(p, "mon test piège"));
-  const ok = v && h && p; $("#cjCopy").disabled = !ok;
-  $("#cjMsg").textContent = ok ? "Prêt ! Clique, puis colle dans ChatGPT ou Gemini." : "Les trois cases doivent être remplies.";
+  /* case 2: pick verb + pronoun */
+  $("#pick").replaceChildren(...verbs().map(v => el("button", {class:"pbtn", type:"button", "aria-pressed":String(hv() === v), onclick:() => { S.hv = v; save(); render(); }}, v)), verbs().length ? el("span", {class:"muted", style:"align-self:center"}, " · ") : "", ...PRON.map(p => el("button", {class:"pbtn", type:"button", "aria-pressed":String(S.hp === p), onclick:() => { S.hp = p; save(); render(); }}, p)));
+  $("#ex").textContent = hv() ? `${S.hp} … (${hv()})` : "Choisis d’abord tes trois verbes.";
+  $("#trap").textContent = S.right && S.wrong ? `Pour « ${S.hp} + ${hv()} », mon application doit accepter « ${S.right} » et refuser « ${S.wrong} ».` : "";
+  $("#wrongEcho").textContent = S.wrong || "…";
+  /* prompt */
+  $("#cjOut").innerHTML = fill(esc(T()), (v, ph) => v ? `<span class="u">${esc(v)}</span>` : `<span class="ph">[${ph}]</span>`);
+  $("#cjCopy").disabled = !ready();
+  $("#cjMsg").textContent = S.prompt ? "✓ Prompt prêt. Colle-le dans ChatGPT ou Gemini, puis colle le code ci-dessous." : ready() ? "Prêt ! Clique, puis colle dans ChatGPT ou Gemini." : "Remplis les trois cases d’abord.";
+  /* tests */
+  const TESTS = [["Bonne réponse", `Avec « ${S.hp} + ${hv() || "…"} », l’application a accepté « ${S.right || "…"} » ?`], ["Erreur prévue", `Elle a refusé « ${S.wrong || "…"} » et m’a laissé réessayer ?`], ["Indice", "L’indice est resté caché jusqu’à ce que je le demande, et il a disparu quand j’ai changé d’exercice ?"]];
+  $("#tests").replaceChildren(...TESTS.map(([q, d], i) => el("div", {class:"test " + (S.tests[i] === true ? "ok" : S.tests[i] === false ? "no" : "")}, el("span", {class:"q"}, q, el("span", {class:"d"}, d)), el("span", {class:"yn"}, ...[[true, "Oui"], [false, "Non"]].map(([v, l]) => el("button", {class:"pbtn", type:"button", "aria-pressed":String(S.tests[i] === v), onclick:() => { S.tests[i] = v; save(); render(); }}, l))))));
+  const n = S.tests.filter(t => t === true).length, m = S.tests.filter(t => t === false).length;
+  $("#testMsg").textContent = n === 3 ? "✓ Les 3 tests passent. Enregistre la Version 1." : m ? "Un test a échoué : dis-le à l’IA (voir en bas) et colle le nouveau code." : "";
+  if (n === 3) done(1);
 }
-F.forEach(id => $("#" + id).addEventListener("input", () => { const o = {}; F.forEach(k => o[k] = $("#" + k).value); store.set("conj", o); render(); }));
-$("#cjCopy").onclick = () => { const [v, h, p] = vals(); copy(T(v, h, p), $("#cjOut"), "ChatGPT ou Gemini"); done(0); };
+$("#cjCopy").onclick = () => { S.prompt = true; save(); copy(fill(T(), (v) => v), $("#cjOut"), "ChatGPT ou Gemini"); done(0); render(); };
+
+/* ---------- run the pasted code ---------- */
+const code = $("#code"); code.value = S.code;
+const clean = c => { c = String(c || "").trim(); const m = c.match(/```(?:html)?\s*([\s\S]*?)```/i); if (m) c = m[1].trim(); return c; };
+const isHtml = c => /<html|<body|<!doctype/i.test(c);
+code.addEventListener("input", () => { S.code = code.value; save(); });
+$("#run").onclick = () => { const c = clean(code.value); if (!isHtml(c)){ K.toast("Colle d’abord le code de l’IA."); return; } S.code = c; code.value = c; save(); const f = $("#box"); f.hidden = false; f.srcdoc = c; $("#runMsg").textContent = "Ça tourne. Joue, puis note tes 3 tests."; };
+if (S.code && isHtml(S.code)){ $("#box").hidden = false; $("#box").srcdoc = S.code; }
+
+/* ---------- save Version 1, then the button on my page ---------- */
+const BADGE = () => X.badge($("#badge"), "🧩", "App Builder", "Tu as inventé une application, écrit son indice, piégé ses erreurs et prouvé qu’elle marche.");
+if (F && F.on && F.on()){
+  const sb = $("#saveApp"), b = el("button", {class:"btn", type:"button"}, "💾 Enregistrer la Version 1");
+  b.onclick = async () => {
+    const c = clean(code.value); if (!isHtml(c)){ K.toast("Teste d’abord ton application."); return; }
+    if (S.tests.filter(t => t === true).length < 3){ K.toast("Note d’abord tes 3 tests."); return; }
+    b.disabled = true; const m = sb.querySelector(".fmsg") || sb.appendChild(el("p", {class:"fmsg"}));
+    try { await F.upload(new File([c], "app1.html", {type:"text/html"}), "app1", "Mon application · Version 1"); m.textContent = "✓ Version 1 enregistrée dans ton dossier."; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files")); done(2); BADGE(); addBtn(); }
+    catch(e){ m.textContent = "Impossible d’enregistrer : " + (F.MSG[e.code] || e.message || e.code || e); m.className = "fmsg bad"; }
+    b.disabled = false;
+  };
+  sb.replaceChildren(b);
+  async function addBtn(){
+    const ab = $("#addBtn"); let fs = []; try { fs = await F.list(true); } catch(e){}
+    const site = fs.find(f => f.slot === "site"), app = fs.find(f => f.slot === "page") || fs.find(f => f.slot === "app1");
+    if (!app){ ab.replaceChildren(el("p", {class:"muted"}, "Enregistre d’abord la Version 1.")); return; }
+    if (!site){ ab.replaceChildren(el("p", {class:"muted"}, "Ta page du chapitre 8 n’est pas encore dans ton dossier. Enregistre-la là-bas, puis reviens ici.")); return; }
+    const b2 = el("button", {class:"btn alt", type:"button"}, "➕ Ajouter « Essayer mon application » à ma page");
+    b2.onclick = async () => {
+      b2.disabled = true; const m = ab.querySelector(".fmsg") || ab.appendChild(el("p", {class:"fmsg"}));
+      try {
+        let html = await (await fetch(F.url(site.path), {cache:"no-cache"})).text();
+        html = html.replace(/<!-- evg-app -->[\s\S]*?<!-- \/evg-app -->/, "");
+        const btn = `<!-- evg-app --><p style="margin:24px 0 0;text-align:center"><a href="${F.link(app)}" target="_blank" rel="noopener" style="display:inline-block;background:#1E7A55;color:#fff;font:700 18px system-ui,sans-serif;padding:14px 22px;border-radius:12px;text-decoration:none">Essayer mon application →</a></p><!-- /evg-app -->`;
+        html = /<!-- evg-gallery -->/.test(html) ? html.replace("<!-- evg-gallery -->", btn + "<!-- evg-gallery -->") : /<\/body>/i.test(html) ? html.replace(/<\/body>/i, btn + "\n</body>") : html + btn;
+        await F.upload(new File([html], "site.html", {type:"text/html"}), "site", "My page");
+        m.textContent = "✓ Le bouton est sur ta page. Ouvre-la depuis ton dossier pour le voir."; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files"));
+      } catch(e){ m.textContent = "Ça n’a pas marché : " + (F.MSG[e.code] || e.message || e.code || e); m.className = "fmsg bad"; }
+      b2.disabled = false;
+    };
+    ab.replaceChildren(b2);
+  }
+  addBtn();
+} else { $("#saveApp").replaceChildren(el("p", {class:"muted"}, "Connecte-toi depuis le lien de la classe pour enregistrer ton application.")); $("#addBtn").replaceChildren(el("p", {class:"muted"}, "Connecte-toi d’abord.")); }
+if ((store.get("prog") || [])[2]) BADGE();
 render();
 K.start();
 })();

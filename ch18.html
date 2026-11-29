@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
-<title>Inside the Web</title>
+<title>My First Webpage</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -438,7 +438,7 @@ img.fprev{background:var(--paper)}
 @media (max-width:700px){.bug small{display:none}.step .t{display:none}.clock .lbl{display:none}body{font-size:17px}.lead{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---- Chapter 9 · inside the web ---- */
+/* ---- Chapter 8 · my first webpage ---- */
 .missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .mis{border:2px solid var(--line);border-radius:16px;background:var(--panel);padding:16px;display:grid;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.mis .mic{font-size:38px}.mis b{font-size:19px}.mis small{color:var(--muted);font-size:15px}
 .mis[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
@@ -461,7 +461,7 @@ img.fprev{background:var(--paper)}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 9: Inside the Web</small></span></div>
+    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 8: My First Webpage</small></span></div>
     <div class="clock" aria-live="off">
       <span class="lbl muted">Segment time</span><b id="clock">05:00</b>
       <button class="ghost" id="clockBtn" type="button">Start</button>
@@ -470,123 +470,81 @@ img.fprev{background:var(--paper)}
 </header>
 <main class="wrap" id="stage">
 
-<!-- 1 text file -->
-<section class="seg" id="seg-1" data-min="10" data-title="A text file" data-period="1">
-  <div class="lower"><div class="no">01</div><div class="name"><h2>A website is a text file</h2><p>Period 1 · 10 minutes · look inside</p></div></div>
-  <p class="big">Every website you have ever opened is a text file that your browser reads and draws. No magic. Today you read one, change it, and see it change.</p>
+<!-- 1 make it yours · HTML -->
+<section class="seg" id="seg-1" data-min="20" data-title="Make it yours · HTML" data-period="1">
+  <div class="lower"><div class="no">01</div><div class="name"><h2>Make this page yours</h2><p>Period 1 · 20 minutes · HTML</p></div></div>
+  <p class="big">Make this page yours. Change the sample name to your first name or nickname. Write two sentences about something you enjoy. Add a drawing or a picture you have permission to use. Save the page and open it in your browser.</p>
+  <div class="card" style="margin-bottom:14px"><span class="tag">My page · the file and what the browser shows</span>
+    <p class="lead" style="margin:6px 0 10px">Left: the knobs. Middle: the file <code>index.html</code>. Right: the page, as the browser shows it. Every knob changes <b>one line</b> of the file (it lights up in yellow).</p>
+    <div class="lab" id="lab1"><div class="knobs" id="k1"></div><pre class="code" id="c1"></pre><iframe class="res" id="r1" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+    <ul class="tasks" id="t1"></ul>
+  </div>
   <div class="grid g2" style="align-items:start">
-    <div class="card"><span class="tag">How it works</span>
-      <ol class="hw"><li><b>You write a file</b> with words and tags.</li><li><b>The browser reads it</b> from top to bottom.</li><li><b>It draws</b> what the tags say: a big title, a picture, a button.</li></ol>
-      <p class="muted" style="font-size:15px;margin:8px 0 0">A <b>tag</b> is a word between <code>&lt;</code> and <code>&gt;</code>. It tells the browser what something <i>is</i>. Most tags open and close: <code>&lt;h1&gt;</code> … <code>&lt;/h1&gt;</code>.</p>
+    <div class="card"><span class="tag">What you just used</span>
+      <p style="margin:8px 0 0">A simple web page can start with one HTML file. The browser reads the file and displays the page. In the file, a <b>tag</b> says what each part is:</p>
+      <div class="tags8" style="margin-top:10px" id="tags4"></div>
     </div>
     <div class="card"><span class="tag">Words of the web</span><div class="vocab" id="voc1"></div></div>
   </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Try it · change the file, watch the page</span>
-    <p class="lead" style="margin:6px 0 10px">You don't write code today: you turn the knobs. Each knob changes <b>one line</b> of the file (it lights up in yellow) and the browser redraws the page.</p>
-    <div class="lab" id="lab1"><div class="knobs" id="k1"></div><pre class="code" id="c1"></pre><iframe class="res" id="r1" title="The page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
-    <ul class="tasks" id="t1"></ul>
-  </div>
 </section>
 
-<!-- 2 html -->
-<section class="seg" id="seg-2" data-min="25" data-title="HTML" data-period="1">
-  <div class="lower"><div class="no">02</div><div class="name"><h2>HTML: the skeleton</h2><p>Period 1 · 25 minutes · 8 tags make 90% of the web</p></div></div>
-  <p class="big">HTML gives a page its parts: titles, text, pictures, links, lists, buttons. Learn these 8 tags and you can read almost any page.</p>
-  <div class="tags8" id="tags8"></div>
-  <div class="card" style="margin-top:14px"><span class="tag">Build it · add the parts</span>
-    <p class="lead" style="margin:6px 0 10px">Add parts to the page with the knobs. Watch which <b>tag</b> appears in the file each time.</p>
-    <div class="lab" id="lab2"><div class="knobs" id="k2"></div><pre class="code" id="c2"></pre><iframe class="res" id="r2" title="The page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
-    <ul class="tasks" id="t2"></ul>
-  </div>
-  <div class="card idea" style="margin-top:14px"><span class="tag">Notice</span><p style="margin:6px 0 0">Every opening tag has a closing tag with a slash: <code>&lt;h2&gt;</code> … <code>&lt;/h2&gt;</code>. Two stand alone: <code>&lt;img&gt;</code> and <code>&lt;input&gt;</code>.</p></div>
-</section>
-
-<!-- 3 css -->
-<section class="seg" id="seg-3" data-min="25" data-title="CSS" data-period="2">
-  <div class="lower"><div class="no">03</div><div class="name"><h2>CSS: the clothes</h2><p>Period 2 · 25 minutes · colour, size, space</p></div></div>
+<!-- 2 CSS -->
+<section class="seg" id="seg-2" data-min="20" data-title="CSS" data-period="1">
+  <div class="lower"><div class="no">02</div><div class="name"><h2>CSS: how it looks</h2><p>Period 1 · 20 minutes · colour, size, font</p></div></div>
   <p class="big">HTML says <i>what</i> is on the page. CSS says <i>how it looks</i>. One rule is always the same shape:</p>
   <div class="card rule"><code><span class="sel">h1</span> { <span class="prop">color</span>: <span class="val">green</span>; }</code>
     <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px"><div><b class="sel">selector</b><br><span class="muted">which elements</span></div><div><b class="prop">property</b><br><span class="muted">what to change</span></div><div><b class="val">value</b><br><span class="muted">change it to this</span></div></div>
   </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Dress it · the same page, six looks</span>
-    <p class="lead" style="margin:6px 0 10px">The HTML does not change at all. Only the rules inside <code>&lt;style&gt;</code> change. Find each knob's rule in the file.</p>
-    <div class="lab" id="lab3"><div class="knobs" id="k3"></div><pre class="code" id="c3"></pre><iframe class="res" id="r3" title="The page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+  <div class="card" style="margin-top:14px"><span class="tag">Dress your page</span>
+    <p class="lead" style="margin:6px 0 10px">Same page, same HTML. Only the rules inside <code>&lt;style&gt;</code> change. For each knob, find the line that lights up.</p>
+    <div class="lab" id="lab2"><div class="knobs" id="k2"></div><pre class="code" id="c2"></pre><iframe class="res" id="r2" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+    <ul class="tasks" id="t2"></ul>
+  </div>
+</section>
+
+<!-- 3 JS -->
+<section class="seg" id="seg-3" data-min="20" data-title="JavaScript" data-period="2">
+  <div class="lower"><div class="no">03</div><div class="name"><h2>JavaScript: a button that does something</h2><p>Period 2 · 20 minutes · predict, then test</p></div></div>
+  <p class="big">HTML and CSS are still. JavaScript makes the page <i>react</i>: when you click, something happens. Your page gets a button: <b>Show my hobby</b>.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+    <div class="card"><span class="tag">1 · An event listens</span><pre class="codebox sm">button.onclick = () =&gt; { … };</pre><p class="muted" style="font-size:15px;margin:6px 0 0">"When this button is clicked, do what is inside the braces."</p></div>
+    <div class="card"><span class="tag">2 · Then something changes</span><pre class="codebox sm">hobby.textContent = "…";</pre><p class="muted" style="font-size:15px;margin:6px 0 0">The text of an element is replaced. Nothing else on the page moves.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><span class="tag">Predict, then test</span>
+    <p class="lead" style="margin:6px 0 10px">Write your hobby. <b>Before you click</b>, predict what will happen. Then click the button in the page on the right and compare.</p>
+    <div class="lab" id="lab3"><div class="knobs" id="k3"></div><pre class="code" id="c3"></pre><iframe class="res" id="r3" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
     <ul class="tasks" id="t3"></ul>
   </div>
-  <div class="card idea" style="margin-top:14px"><span class="tag">Dark mode in one rule</span><p style="margin:6px 0 0"><code>body { background: #111; color: #eee; }</code> — colours can be names (<code>green</code>) or codes (<code>#1E7A55</code>). The code is red-green-blue, like the pixels in chapter 6.</p></div>
 </section>
 
-<!-- 4 js -->
-<section class="seg" id="seg-4" data-min="25" data-title="JavaScript" data-period="2">
-  <div class="lower"><div class="no">04</div><div class="name"><h2>JavaScript: the brain</h2><p>Period 2 · 25 minutes · make the page do something</p></div></div>
-  <p class="big">HTML and CSS are still. JavaScript makes the page <i>react</i>: when you click, something happens. Three ideas are enough to start.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
-    <div class="card"><span class="tag">1 · A variable remembers</span><pre class="codebox sm">let count = 0;</pre><p class="muted" style="font-size:15px;margin:6px 0 0">A named box with a value inside. Same idea as chapter 7.</p></div>
-    <div class="card"><span class="tag">2 · An event listens</span><pre class="codebox sm">button.onclick = () =&gt; { … };</pre><p class="muted" style="font-size:15px;margin:6px 0 0">"When this button is clicked, do what is inside the braces."</p></div>
-    <div class="card"><span class="tag">3 · An if decides</span><pre class="codebox sm">if (answer === "mangeons") { … }</pre><p class="muted" style="font-size:15px;margin:6px 0 0">Exactly like your Conjugueur: right or wrong.</p></div>
-  </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Wire it · give the button a brain</span>
-    <p class="lead" style="margin:6px 0 10px">Choose what the button does and what it says. Then <b>click the button in the page on the right</b> to test it. Find the <code>if</code> in the file.</p>
-    <div class="lab" id="lab4"><div class="knobs" id="k4"></div><pre class="code" id="c4"></pre><iframe class="res" id="r4" title="The page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+<!-- 4 where saved -->
+<section class="seg" id="seg-4" data-min="15" data-title="Where is my page?" data-period="2">
+  <div class="lower"><div class="no">04</div><div class="name"><h2>Where is my page saved?</h2><p>Period 2 · 15 minutes · files and folders</p></div></div>
+  <p class="big">Your page is two files in one folder: <code>index.html</code> and your picture. The page finds the picture by its <b>file name</b>, written in <code>src</code>. Change one without the other, and the picture disappears.</p>
+  <div class="card"><span class="tag">My folder</span>
+    <p class="lead" style="margin:6px 0 10px">Rename the picture file, watch what happens, then fix the <code>src</code> so the page finds it again.</p>
+    <div class="lab" id="lab4"><div class="knobs" id="k4"></div><pre class="code" id="c4"></pre><iframe class="res" id="r4" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
     <ul class="tasks" id="t4"></ul>
   </div>
+  <div class="card idea" style="margin-top:14px"><span class="tag">Exit question</span>
+    <p style="margin:6px 0 8px"><b>Where is your picture saved, and how does the page find it?</b></p>
+    <textarea id="exit4" rows="2" class="cjin" placeholder="My picture is saved … The page finds it because …"></textarea>
+  </div>
 </section>
 
-<!-- 5 where -->
-<section class="seg" id="seg-5" data-min="15" data-title="Where it lives" data-period="3">
-  <div class="lower"><div class="no">05</div><div class="name"><h2>Where does it live? Where is my data?</h2><p>Period 3 · 15 minutes · servers, URLs and your folder</p></div></div>
-  <p class="big">Your file works on your computer. For your friend in Paris to see it, it must live on a <b>server</b>: a computer that is always on and gives the file to anyone who asks for its address.</p>
-  <div class="card"><span class="tag">The journey of a page</span>
-    <div class="flow5"><div><span>📝</span><b>Your file</b><small>index.html on your computer</small></div><i>→</i><div><span>☁️</span><b>A server</b><small>a computer that never sleeps</small></div><i>→</i><div><span>🔗</span><b>A URL</b><small>its address on the internet</small></div><i>→</i><div><span>📱</span><b>Any phone</b><small>asks for the address, gets the file</small></div></div>
-    <p class="muted" style="font-size:15px;margin:10px 0 0">This course is exactly that: text files on a server called GitHub Pages. Its address starts with <code>https://rachelle-football.github.io/</code>. The <b>https</b> means the trip is encrypted (chapter 2).</p>
-  </div>
-  <div class="grid g2" style="margin-top:14px;align-items:start">
-    <div class="card"><span class="tag">Three places your data can be</span>
-      <div class="places"><div><b>📱 On this device</b><span>Fast, works offline. But only on <i>this</i> phone or computer. The browser calls it <code>localStorage</code>.</span></div><div><b>☁️ In the cloud</b><span>A database on a server. Any device, after you log in. Your folder in this course works like that.</span></div><div><b>🗑️ Nowhere</b><span>Closed the AI chat without saving? Gone. Not every page keeps what you type.</span></div></div>
-      <p class="fb" id="lsCount" style="margin:10px 0 0;font-weight:700"></p>
-    </div>
-    <div class="card"><span class="tag">Sort it · where is it saved?</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Score: <b id="s5">0 of 6</b></p><div id="sort5"></div></div>
-  </div>
-  <div class="card bad" style="margin-top:14px"><span class="tag">🔒 Rules for my website</span><p style="margin:6px 0 0">A website is public. Never put a password, a phone number, your home address or a photo of someone who did not say yes. First name and your creations: fine.</p></div>
-</section>
-
-<!-- 6 build -->
-<section class="seg" id="seg-6" data-min="40" data-title="Build my website" data-period="3">
-  <div class="lower"><div class="no">06</div><div class="name"><h2>Build my website with AI</h2><p>Period 3 · 40 minutes · then change 3 things by hand</p></div></div>
-  <p class="big">Now you can read a page, so you can <i>direct</i> the AI instead of just copying it. Fill the brief, copy the prompt, paste the code, run it, then prove it is yours: change 3 things in the code yourself.</p>
+<!-- 5 save -->
+<section class="seg" id="seg-5" data-min="10" data-title="Save my page" data-period="2">
+  <div class="lower"><div class="no">05</div><div class="name"><h2>Save my page</h2><p>Period 2 · 10 minutes · into my folder</p></div></div>
+  <p class="big">Your page is ready. Save it in your folder: in chapter 9 your app will get a button on it, and in chapter 10 a classmate will test it.</p>
   <div class="grid g2" style="align-items:start">
-    <div class="card"><span class="tag">My website brief</span><div id="brief6"></div></div>
-    <div class="card"><span class="tag">My prompt</span>
-      <div class="codebox" id="out6" style="margin-top:8px;max-height:360px;overflow:auto"></div>
-      <div class="row" style="margin-top:10px"><button class="btn" id="copy6" type="button">📋 Copy my prompt</button><span class="muted" id="msg6" style="font-size:15px"></span></div>
+    <div class="card"><span class="tag">My page · final check</span><iframe class="runbox" id="final5" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+    <div class="card"><span class="tag">Save it</span>
+      <p class="muted" style="margin:4px 0 8px;font-size:15px">The app saves <code>index.html</code> with your picture inside it, and adds a small gallery of the creations already in your folder.</p>
+      <div id="slotSite"></div>
+      <p class="muted" style="margin:10px 0 0;font-size:15px">Saved pages open as a real website from your folder. You will share the link in chapter 10.</p>
     </div>
   </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Paste the code the AI gives you</span>
-    <textarea id="code6" rows="7" class="codein" placeholder="Paste the whole code here, from <!doctype html> to </html>" spellcheck="false"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn" id="run6" type="button">▶ Run my website</button><span class="muted" id="runMsg6" style="font-size:15px"></span></div>
-    <iframe id="box6" class="runbox" title="My website" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
-  </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Make it mine · 3 changes by hand</span>
-    <p class="lead" style="margin:6px 0 10px">Edit the code in the box above and run again. The checks compare your new version with what the AI gave you.</p>
-    <ul class="tasks" id="t6"></ul>
-  </div>
-  <div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><span class="tag">Save it</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Your website goes into your folder, like your app in chapter 8. The app adds a gallery at the end of it with the creations already in your folder: poster, commercial, smart system, app.</p><div id="slotSite"></div></div>
-    <div class="card idea"><span class="tag">If the AI's code does not run</span><p style="margin:6px 0 0">Tell it: <i>"The page is blank in the browser. Give me the complete file again in one block."</i> Then paste again.</p></div></div>
-</section>
-
-<!-- 7 publish -->
-<section class="seg" id="seg-7" data-min="20" data-title="Publish" data-period="4">
-  <div class="lower"><div class="no">07</div><div class="name"><h2>Publish and present</h2><p>Period 4 · 20 minutes · a real address, a real audience</p></div></div>
-  <p class="big">A website nobody can open is a file. Yours is about to get an address.</p>
-  <div class="grid g2" style="align-items:start">
-    <div class="card"><span class="tag">My address</span>
-      <p id="urlNone" class="muted" style="margin:6px 0 0">Save your website in section 06 first.</p>
-      <div id="urlBox" hidden><p class="url" id="url7"></p><div class="row"><button class="btn sm" id="copyUrl" type="button">Copy my link</button><a class="btn sm alt" id="openUrl" target="_blank" rel="noopener">Open it ↗</a></div><p class="muted" style="font-size:15px;margin:10px 0 0">Open it on a phone: that is the proof that it lives on a server, not on this computer.</p></div>
-    </div>
-    <div class="card"><span class="tag">My 2-minute presentation</span><div id="pitch7"></div></div>
-  </div>
-  <div class="card" style="margin-top:14px"><span class="tag">Showcase checklist</span><ul class="check" id="show7"></ul></div>
-  <div id="badge7" style="margin-top:14px"></div>
+  <div id="badge5" style="margin-top:14px"></div>
 </section>
 
 </main>
@@ -596,35 +554,26 @@ code{font-family:var(--mono);font-size:.92em;background:var(--green-soft);paddin
 .codebox code{background:none;padding:0}.codebox.sm{font-size:15px;padding:10px 12px;margin:8px 0 0}
 .lab{display:grid;grid-template-columns:230px 1fr 1fr;gap:10px;align-items:stretch}
 .lab .knobs{display:grid;gap:10px;align-content:start}.knob{display:grid;gap:4px}.knob>b{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.knob input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.knob input[type=text],.knob textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
 .knob .opts{display:flex;flex-wrap:wrap;gap:6px}.knob .opts button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.knob .opts button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .knob .sw{width:34px;height:34px;border-radius:8px;border:2px solid transparent;padding:0}.knob .sw[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--paper);outline-offset:-4px}
-.knob input[type=range]{width:100%}
-.lab .code{margin:0;font:13px/1.5 var(--mono);background:#13221C;color:#E8F0EB;border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow:auto;max-height:380px}.lab .code mark{background:#FFD166;color:#13221C;border-radius:3px;padding:0 2px}
-.lab .res{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.knob input[type=range]{width:100%}.knob .up{font:inherit;font-size:14px;padding:6px 10px;border:1px dashed var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.lab .code{margin:0;font:13px/1.5 var(--mono);background:#13221C;color:#E8F0EB;border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow:auto;max-height:420px}.lab .code mark{background:#FFD166;color:#13221C;border-radius:3px;padding:0 2px}
+.lab .res{width:100%;min-height:320px;border:1px solid var(--line);border-radius:12px;background:#fff}
 @media (max-width:980px){.lab{grid-template-columns:1fr 1fr}.lab .knobs{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @media (max-width:640px){.lab{grid-template-columns:1fr}}
-.ed{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:260px}
-.ed textarea{font:15px/1.5 var(--mono);background:#13221C;color:#E8F0EB;border:0;border-radius:12px;padding:12px 14px;resize:vertical;min-height:260px;width:100%;tab-size:2}
-.ed iframe{width:100%;min-height:260px;border:1px solid var(--line);border-radius:12px;background:#fff}
-@media (max-width:760px){.ed{grid-template-columns:1fr}}
 .tasks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.tasks li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
 .tasks li b{font:700 13px/1.4 var(--mono);color:var(--muted);min-width:22px}.tasks li.ok{background:var(--green-soft);border-color:var(--green)}.tasks li.ok b{color:var(--green)}
-.tasks li .how{display:block;color:var(--muted);font-size:14px}.tasks li .tt{flex:1}.tasks li .showme{padding:6px 10px;font-size:13px;white-space:nowrap}.tasks li.ok .showme{display:none}
-.tags8{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.tags8 .tg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tags8 .tg code{font-size:17px;background:var(--gold-soft)}.tags8 .tg p{margin:6px 0 0;font-size:15px}.tags8 .tg small{display:block;color:var(--muted);font-family:var(--mono);font-size:13px;margin-top:6px;white-space:pre-wrap}
+.tasks li .how{display:block;color:var(--muted);font-size:14px}.tasks li .tt{flex:1}
+.tags8{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.tags8 .tg{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tags8 .tg code{font-size:15px;background:var(--gold-soft)}.tags8 .tg p{margin:4px 0 0;font-size:14px}
 .rule code{font-size:clamp(20px,3vw,28px);background:none;padding:0}.sel{color:var(--green)}.prop{color:var(--gold)}.val{color:var(--onair)}
-.flow5{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:8px}.flow5 div{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.flow5 span{font-size:26px}.flow5 small{color:var(--muted);font-size:13px}.flow5 i{align-self:center;font-style:normal;color:var(--muted);font-weight:700}
-.places{display:grid;gap:8px;margin-top:8px}.places div{display:grid;gap:2px;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}.places span{font-size:15px;color:var(--muted)}
-.codein{width:100%;font:14px/1.5 var(--mono);background:#13221C;color:#E8F0EB;border:0;border-radius:12px;padding:12px 14px;margin-top:8px}
-.runbox{width:100%;height:420px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}
-.url{font:700 18px/1.4 var(--mono);word-break:break-all;background:var(--green-soft);padding:10px 12px;border-radius:10px;margin:8px 0 10px}
-.check{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.check li{padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}.check li.ok{background:var(--green-soft);border-color:var(--green)}.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.check .how{display:block;color:var(--muted);font-size:14px}
-.qq{margin-top:10px}.opts2{display:grid;gap:6px;margin-top:6px}.opt2{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.opt2.right{background:var(--green-soft);border-color:var(--green)}.opt2.wrong{background:var(--onair-soft);border-color:var(--onair)}.why2{margin:6px 0 0;font-size:15px;color:var(--muted)}
-.si{padding:8px 0;border-top:1px solid var(--line)}.si p{margin:0 0 6px}.si.ok p{color:var(--green)}.si.no p{color:var(--onair)}.fb{margin:4px 0 0;font-size:14px}
-.ff{display:grid;gap:4px;margin-top:10px}.ff b{font-size:14px}.ff input,.ff textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+.cjin{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.runbox{width:100%;height:380px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+.files{display:grid;gap:6px;margin-top:6px}.files div{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font-family:var(--mono);font-size:13px}.files div.bad{border-color:var(--onair);background:var(--onair-soft)}
 .badgewin{display:flex;gap:14px;align-items:center;background:var(--gold-soft);border-radius:14px;padding:14px 18px}.badgewin .bi{font-size:40px}.badgewin b{display:block;font-family:var(--display)}
 .vocab{display:grid;gap:6px;margin-top:8px}.vw{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid}.vw span{color:var(--muted);font-size:14px}.vw.open span{color:var(--ink)}
+.fmsg{margin:8px 0 0;font-weight:700}.fmsg.ok{color:var(--green)}.fmsg.bad{color:var(--onair)}
 </style>
 <nav class="rail" aria-label="Lesson segments">
   <div class="wrap">
@@ -706,7 +655,7 @@ window.PICKINDS = {
   inside:{label:"Inside view", help:"Step inside your design and look around.", camera:"from inside, looking out of a window", extra:"seen from inside, with lots of detail"}
 };
 window.F = (function(){
-const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 15:8, 18:9, 17:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
+const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 18:8, 17:9, 19:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
 const el = (t, a, ...k) => { const e = document.createElement(t); if (a) for (const n in a){ if (n.startsWith("on")) e.addEventListener(n.slice(2), a[n]); else if (n === "class") e.className = a[n]; else if (a[n] != null) e.setAttribute(n, a[n]); } k.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
 const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
 const ready = () => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", () => r(), {once:true}));
@@ -781,7 +730,7 @@ function slotBox(box, s, onDone){
 function plan(){
   const kinds = ["big"], K = window.PICKINDS || {};
   return kinds.map(k => ({slot:k, label:k === "big" ? "My Advertisement Poster" : (K[k] && K[k].label) || k, ch:11, accept:"image/*"})).concat([
-    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}, {slot:"site", label:"My website", ch:18, accept:".html,text/html"}]);
+    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"site", label:"My page", ch:18, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:17, accept:".html,text/html"}, {slot:"page", label:"My app · Version 2", ch:19, accept:".html,text/html"}]);
 }
 function folder(box, now){
   async function draw(){
@@ -998,228 +947,160 @@ window.X = (function(){
 (function(){
 const {$, el, store, copy} = K;
 K.init("ch18"); X.setup();
-const done = X.prog(7);
+const done = X.prog(5);
 const F = window.F;
+const esc = x => String(x).replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[c]));
+const PICS = {"plant.svg":"plant.svg", "ball.svg":"ball.svg", "robot.svg":"robot.svg"};
 
-/* ---------- the lab: knobs on the left change ONE line of the file; the file (middle) lights it up; the browser (right) redraws ---------- */
-function lab(n, key, knobs, template, tasks, onAll){
+/* ---------- one page, shared by every lesson ---------- */
+const S = Object.assign({name:"Sami", intro:"I love football. I draw every day.", pic:"plant.svg", picData:"", link:"", color:"#13221c", size:160, font:"Georgia, serif", bg:"#ffffff", hobby:"", predict:"", filename:"plant.svg", src:"plant.svg"}, store.get("page") || {});
+const save = () => store.set("page", S);
+const picReal = () => S.picData || PICS[S.pic] || "plant.svg";
+/* the file, as lines; [text, knob] lines light up when that knob was the last one touched */
+function page(level){
+  const L = ["<!doctype html>", "<html>", "<head>"];
+  if (level >= 2) L.push("<style>", [`  body { background: ${S.bg}; font-family: ${S.font}; }`, "bg"], [`  h1 { color: ${S.color}; }`, "color"], [`  img { width: ${S.size}px; border-radius: 12px; }`, "size"], "</style>");
+  L.push("</head>", "<body>", [`  <h1>${esc(S.name) || "…"}</h1>`, "name"], [`  <p>${esc(S.intro) || "…"}</p>`, "intro"], [`  <img src="${S.src}" alt="my picture">`, level >= 4 ? "src" : "pic"]);
+  if (S.link) L.push([`  <a href="${S.link}">${esc(S.link.replace(/^https?:\/\/(www\.)?/, ""))}</a>`, "link"]);
+  if (level >= 3) L.push("", ['  <button id="go">Show my hobby</button>', "hobby"], '  <p id="hobby"></p>', "", "<script>", '  document.getElementById("go").onclick = () => {', [`    document.getElementById("hobby").textContent = "${esc(S.hobby) || "…"}";`, "hobby"], "  };", "<\/script>");
+  L.push("</body>", "</html>");
+  return L;
+}
+const flat = lines => lines.map(l => Array.isArray(l) ? l[0] : l).join("\n");
+/* what the browser gets: the real picture instead of the file name, when the name matches the file in the folder */
+const preview = lines => flat(lines).replace(`src="${S.src}"`, S.src === S.filename ? `src="${picReal()}"` : `src="missing/${S.src}"`);
+
+function lab(n, knobs, level, tasks, onAll, hook){
   const K = $("#k" + n), C = $("#c" + n), R = $("#r" + n), list = $("#t" + n);
-  const S = Object.assign({}, Object.fromEntries(knobs.map(k => [k.id, k.value])), store.get(key) || {});
-  const state = store.get(key + "-ok") || tasks.map(() => false);
-  let last = null, timer;
+  const key = "t" + n + "ok", state = store.get(key) || tasks.map(() => false);
+  let last = null;
   list.replaceChildren(...tasks.map(([t, how], i) => el("li", {class:state[i] ? "ok" : ""}, el("b", null, state[i] ? "✓" : String(i + 1)), el("span", {class:"tt"}, t, how ? el("span", {class:"how"}, how) : ""))));
   const items = [...list.children];
-  const esc = x => String(x).replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[c]));
   function draw(){
-    const lines = template(S);
+    const lines = page(level);
     C.innerHTML = lines.map(l => Array.isArray(l) ? (l[1] === last ? "<mark>" + esc(l[0]) + "</mark>" : esc(l[0])) : esc(l)).join("\n");
-    R.srcdoc = lines.map(l => Array.isArray(l) ? l[0] : l).join("\n");
-    store.set(key, S);
+    R.srcdoc = preview(lines); save();
+    document.dispatchEvent(new CustomEvent("page-changed"));
   }
   function set(id, v){ S[id] = v; last = id; draw(); K.querySelectorAll("[data-knob=" + id + "] [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(v)))); }
-  K.replaceChildren(...knobs.map(k => {
-    const w = el("div", {class:"knob", "data-knob":k.id}, el("b", null, k.label));
-    if (k.type === "text"){ const x = el("input", {type:"text", value:S[k.id], placeholder:k.placeholder || "", maxlength:"60"}); x.addEventListener("input", () => set(k.id, x.value)); w.append(x); }
-    else if (k.type === "range"){ const x = el("input", {type:"range", min:k.min, max:k.max, step:k.step || 1, value:S[k.id]}); const out = el("span", {class:"muted", style:"font-size:13px"}, S[k.id] + (k.unit || "")); x.addEventListener("input", () => { set(k.id, +x.value); out.textContent = x.value + (k.unit || ""); }); w.append(x, out); }
-    else if (k.type === "swatch"){ w.append(el("div", {class:"opts"}, ...k.opts.map(([v, l]) => el("button", {class:"sw", type:"button", title:l, "aria-label":l, "data-v":v, "aria-pressed":String(S[k.id] === v), style:"background:" + v, onclick:() => set(k.id, v)})))); }
-    else if (k.type === "button"){ w.append(el("button", {class:"btn sm", type:"button", onclick:() => set(k.id, k.next(S[k.id]))}, k.text)); }
-    else { w.append(el("div", {class:"opts"}, ...k.opts.map(([v, l]) => el("button", {type:"button", "data-v":v, "aria-pressed":String(S[k.id] === v), onclick:() => set(k.id, v)}, l)))); }
-    return w;
-  }));
-  R.addEventListener("load", () => setTimeout(() => {
+  function check(){
     let d; try { d = R.contentDocument; } catch(e){ return; } if (!d || !d.body) return;
     tasks.forEach(([, , fn], i) => { let ok = false; try { ok = !!fn(S, d); } catch(e){} if (ok && !state[i]){ state[i] = true; items[i].classList.add("ok"); items[i].querySelector("b").textContent = "✓"; } });
-    store.set(key + "-ok", state); if (state.every(Boolean) && onAll) onAll();
-  }, 60));
+    store.set(key, state); if (state.every(Boolean) && onAll) onAll();
+  }
+  K.replaceChildren(...knobs.map(k => {
+    const w = el("div", {class:"knob", "data-knob":k.id}, el("b", null, k.label));
+    if (k.type === "text"){ const x = el("input", {type:"text", value:S[k.id], placeholder:k.placeholder || "", maxlength:k.max || "60"}); x.addEventListener("input", () => set(k.id, x.value)); w.append(x); }
+    else if (k.type === "textarea"){ const x = el("textarea", {rows:"3", placeholder:k.placeholder || "", maxlength:"200"}); x.value = S[k.id]; x.addEventListener("input", () => set(k.id, x.value)); w.append(x); }
+    else if (k.type === "range"){ const x = el("input", {type:"range", min:k.min, max:k.max, step:k.step || 1, value:S[k.id]}); const out = el("span", {class:"muted", style:"font-size:13px"}, S[k.id] + (k.unit || "")); x.addEventListener("input", () => { set(k.id, +x.value); out.textContent = x.value + (k.unit || ""); }); w.append(x, out); }
+    else if (k.type === "swatch"){ w.append(el("div", {class:"opts"}, ...k.opts.map(([v, l]) => el("button", {class:"sw", type:"button", title:l, "aria-label":l, "data-v":v, "aria-pressed":String(S[k.id] === v), style:"background:" + v, onclick:() => set(k.id, v)})))); }
+    else if (k.type === "upload"){ const inp = el("input", {type:"file", accept:"image/*", hidden:""});
+      inp.addEventListener("change", () => { const f = inp.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const c = document.createElement("canvas"), sc = Math.min(1, 480 / Math.max(img.width, img.height)); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); S.picData = c.toDataURL("image/jpeg", 0.82); S.pic = "photo.jpg"; S.filename = "photo.jpg"; set("src", "photo.jpg"); set("pic", "photo.jpg"); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(f); });
+      w.append(el("button", {class:"up", type:"button", onclick:() => inp.click()}, "⬆ " + k.text), inp); }
+    else { w.append(el("div", {class:"opts"}, ...k.opts.map(([v, l]) => el("button", {type:"button", "data-v":v, "aria-pressed":String(S[k.id] === v), onclick:() => { if (k.also) k.also(v); set(k.id, v); }}, l)))); }
+    return w;
+  }));
+  R.addEventListener("load", () => setTimeout(() => { check(); if (hook){ try { hook(R.contentDocument, check); } catch(e){} } }, 60));
   draw();
-  return {S, set, draw};
+  return {set, draw, check};
 }
 const txt = (d, sel) => { const e = d.querySelector(sel); return e ? (e.textContent || "").trim() : ""; };
 const css = (d, sel, prop) => { const e = d.querySelector(sel); return e ? d.defaultView.getComputedStyle(e)[prop] : ""; };
+const pickKnob = {id:"pic", label:"My picture", type:"opts", value:"plant.svg", opts:[["plant.svg", "🌱 plant"], ["ball.svg", "⚽ ball"], ["robot.svg", "🤖 robot"]], also:v => { S.picData = ""; S.filename = v; S.src = v; }};
 
-/* ---------- 01 ---------- */
-X.vocab($("#voc1"), [["Browser", "The program that reads web files and draws them: Chrome, Safari, Firefox."], ["HTML", "The language of the parts of a page: titles, text, pictures, links."], ["Tag", "A word between < and > that says what something is, like <h1> for a big title."], ["Element", "A tag with what is inside it: <h1>Hello</h1> is one element."], ["File", "Your page is a file that ends in .html, like a photo ends in .jpg."]]);
-lab(1, "l1", [
-  {id:"name", label:"My first name", type:"text", value:"Sami"},
-  {id:"line", label:"My sentence", type:"text", value:"This is my first web page."},
-  {id:"more", label:"More sentences", type:"opts", value:0, opts:[[0, "none"], [1, "one"], [2, "two"]]}
-], S => ["<!doctype html>", "<html>", "<body>",
-  [`  <h1>Hello, I am ${S.name || "…"}</h1>`, "name"],
-  [`  <p>${S.line || "…"}</p>`, "line"],
-  ...(S.more >= 1 ? [["  <p>I am in grade 7 at Evergreen School.</p>", "more"]] : []),
-  ...(S.more >= 2 ? [["  <p>I made this page in the AI Creators course.</p>", "more"]] : []),
-  "</body>", "</html>"],
-[ ["Change the name and find it in the file", "It is inside <h1> … </h1>: the big title.", S => S.name && S.name !== "Sami"],
-  ["Change the sentence", "It is inside <p> … </p>: a paragraph.", S => S.line && S.line !== "This is my first web page."],
-  ["Add two more sentences and count the <p> tags", "Each sentence is one more <p> element.", (S, d) => d.querySelectorAll("p").length >= 3] ], () => done(0));
+/* ---------- 01 · HTML ---------- */
+lab(1, [
+  {id:"name", label:"My first name or nickname", type:"text", max:"30"},
+  {id:"intro", label:"Two sentences about something I enjoy", type:"textarea", placeholder:"I love football. I draw every day."},
+  pickKnob, {id:"up", label:"Or my own picture", type:"upload", text:"Choose a picture I may use"},
+  {id:"link", label:"A link (when you have something to link to)", type:"opts", opts:[["", "none"], ["https://www.wikipedia.org", "Wikipedia"], ["https://www.nasa.gov", "NASA"], ["https://scratch.mit.edu", "Scratch"]]}
+], 1, [
+  ["Change the sample name to yours", "It is inside <h1> … </h1>: the big title.", S => S.name.trim() && S.name.trim() !== "Sami"],
+  ["Write two sentences about something you enjoy", "Inside <p> … </p>: a paragraph.", S => S.intro.trim() !== "I love football. I draw every day." && (S.intro.match(/[.!?]/g) || []).length >= 2],
+  ["Choose a picture: find the <img> line and its src", "src = the name of the picture file.", (S, d) => { const i = d.querySelector("img"); return (S.picData || S.pic !== "plant.svg") && i && i.naturalWidth > 0; }],
+  ["Add a link: where does href point?", "The address after href= is where the click goes.", (S, d) => !!d.querySelector("a[href^=https]")]
+], () => done(0));
+$("#tags4").replaceChildren(...[["<h1>", "The big title: your name."], ["<p>", "A paragraph: your sentences."], ["<img>", "A picture. src says which file. No closing tag."], ["<a>", "A link. href says where it goes."]].map(([t, m]) => el("div", {class:"tg"}, el("code", null, t), el("p", null, m))));
+X.vocab($("#voc1"), [["Browser", "The program that reads web files and shows them: Chrome, Safari, Firefox."], ["HTML", "The language of the parts of a page: titles, text, pictures, links."], ["Tag", "A word between < and > that says what something is, like <h1> for a big title."], ["File", "Your page is a file called index.html, like a photo is a file called photo.jpg."]]);
 
-/* ---------- 02 ---------- */
-const TAGS = [["<h1>", "A big title. h2 is smaller, h3 smaller again.", "<h1>My page</h1>"], ["<p>", "A paragraph of text.", "<p>I like football.</p>"], ["<img>", "A picture. src says where the picture is. No closing tag.", `<img src="cat.jpg" width="200">`], ["<a>", "A link. href says where it goes.", `<a href="https://evergreen.edu.lb">Our school</a>`], ["<ul> <li>", "A list (ul) made of items (li).", "<ul>\n  <li>Milk</li>\n  <li>Bread</li>\n</ul>"], ["<div>", "A box that groups things together, so CSS can style them.", `<div class="card"> … </div>`], ["<button>", "A button. JavaScript decides what it does.", "<button>Check</button>"], ["<input>", "A box where the visitor types. No closing tag.", `<input placeholder="Your answer">`]];
-$("#tags8").replaceChildren(...TAGS.map(([t, m, ex]) => el("div", {class:"tg"}, el("code", null, t), el("p", null, m), el("small", null, ex))));
-const PICS = [["", "no picture"], ["plant.svg", "🌱 plant"], ["ball.svg", "⚽ ball"], ["robot.svg", "🤖 robot"]];
-lab(2, "l2", [
-  {id:"title", label:"Title size", type:"opts", value:"h1", opts:[["h1", "h1 big"], ["h2", "h2"], ["h3", "h3 small"]]},
-  {id:"pic", label:"Picture", type:"opts", value:"", opts:PICS},
-  {id:"items", label:"List: things I like", type:"opts", value:0, opts:[[0, "none"], [1, "1"], [2, "2"], [3, "3"]]},
-  {id:"link", label:"Link", type:"opts", value:"", opts:[["", "none"], ["https://www.wikipedia.org", "Wikipedia"], ["https://www.nasa.gov", "NASA"]]},
-  {id:"btn", label:"Button text", type:"text", value:""}
-], S => ["<!doctype html>", "<html>", "<body>",
-  [`  <${S.title}>My favourite things</${S.title}>`, "title"],
-  "  <p>A page by me.</p>",
-  ...(S.pic ? [[`  <img src="${S.pic}" width="160">`, "pic"]] : []),
-  ...(S.items ? [["  <ul>", "items"], ...["Football", "Pizza", "Drawing"].slice(0, S.items).map(x => [`    <li>${x}</li>`, "items"]), ["  </ul>", "items"]] : []),
-  ...(S.link ? [[`  <a href="${S.link}">Visit ${S.link.replace("https://www.", "")}</a>`, "link"]] : []),
-  ...(S.btn ? [[`  <button>${S.btn}</button>`, "btn"]] : []),
-  "</body>", "</html>"],
-[ ["Make the title smaller, then bigger again: which tag changes?", "h1, h2, h3 are three sizes of title.", S => S.title !== "h1"],
-  ["Add a picture: find the <img> line and its src", "src = the picture's address.", (S, d) => { const i = d.querySelector("img"); return i && i.naturalWidth > 0; }],
-  ["Make a list of 3: count the <li> tags", "One <li> per item, all inside one <ul>.", (S, d) => d.querySelectorAll("ul li").length >= 3],
-  ["Add a link: where does href point?", "The address after href= is where the click goes.", (S, d) => !!d.querySelector("a[href^=https]")],
-  ["Give the button a text", "<button> … </button>: the words are between the tags.", (S, d) => txt(d, "button").length > 0] ], () => done(1));
+/* ---------- 02 · CSS ---------- */
+lab(2, [
+  {id:"color", label:"Colour of my name", type:"swatch", opts:[["#13221c", "ink"], ["#1e7a55", "green"], ["#b7791f", "gold"], ["#d9412a", "red"], ["#1e3a8a", "navy"]]},
+  {id:"size", label:"Size of my picture", type:"range", min:80, max:320, unit:"px"},
+  {id:"font", label:"Font", type:"opts", opts:[["Georgia, serif", "Georgia"], ["Arial, sans-serif", "Arial"], ["'Comic Sans MS', cursive", "Comic"], ["'Courier New', monospace", "Courier"]]},
+  {id:"bg", label:"Page background", type:"swatch", opts:[["#ffffff", "white"], ["#e3f1e9", "mint"], ["#fff3cd", "cream"], ["#dbeafe", "sky"]]}
+], 2, [
+  ["Change the colour of your name: which line lights up?", "h1 { color: … } — h1 is the selector, color the property.", S => S.color !== "#13221c"],
+  ["Make your picture bigger or smaller", "img { width: …px }", S => S.size !== 160],
+  ["Try the four fonts and keep one", "font-family on body: the whole page changes.", S => S.font !== "Georgia, serif"],
+  ["Give the page a background", "body { background: … }", S => S.bg !== "#ffffff"]
+], () => done(1));
 
-/* ---------- 03 ---------- */
-const FONTS = [["Georgia, serif", "Georgia"], ["Arial, sans-serif", "Arial"], ["'Comic Sans MS', cursive", "Comic"], ["'Courier New', monospace", "Courier"]];
-const COLS = [["#ffffff", "white"], ["#e3f1e9", "mint"], ["#fff3cd", "cream"], ["#dbeafe", "sky"], ["#13221c", "night"]];
-const INK = [["#13221c", "ink"], ["#1e7a55", "green"], ["#b7791f", "gold"], ["#d9412a", "red"], ["#ffffff", "white"]];
-lab(3, "l3", [
-  {id:"bg", label:"Page background", type:"swatch", value:"#ffffff", opts:COLS},
-  {id:"col", label:"Title colour", type:"swatch", value:"#13221c", opts:INK},
-  {id:"font", label:"Font", type:"opts", value:"Georgia, serif", opts:FONTS},
-  {id:"size", label:"Text size", type:"range", value:16, min:12, max:28, unit:"px"},
-  {id:"pad", label:"Space inside the card", type:"range", value:0, min:0, max:40, unit:"px"},
-  {id:"rad", label:"Round corners", type:"range", value:0, min:0, max:30, unit:"px"}
-], S => ["<!doctype html>", "<html>", "<head>", "<style>",
-  [`  body { background: ${S.bg}; font-family: ${S.font}; font-size: ${S.size}px; color: ${S.bg === "#13221c" ? "#eee" : "#13221c"}; }`, "bg"],
-  [`  h1 { color: ${S.col}; }`, "col"],
-  [`  .card { background: ${S.bg === "#13221c" ? "#2a3832" : "#f4f6f2"}; padding: ${S.pad}px; border-radius: ${S.rad}px; }`, "pad"],
-  "</style>", "</head>", "<body>",
-  "  <h1>Sami's page</h1>", `  <div class="card">`, "    <p>Same HTML, different clothes.</p>", "    <button>Say hi</button>", "  </div>",
-  "</body>", "</html>"],
-[ ["Change the background: which selector is it? (body = the whole page)", "", S => S.bg !== "#ffffff"],
-  ["Change the title colour: find h1 { color: … }", "", S => S.col !== "#13221c"],
-  ["Try all 4 fonts", "font-family: the first font the computer has is used.", S => S.font !== "Georgia, serif"],
-  ["Give the card 20px or more of padding", "padding = space inside, between the edge and the text.", S => S.pad >= 20],
-  ["Round the corners", "border-radius: bigger number, rounder corner.", S => S.rad >= 8],
-  ["Make dark mode: night background + white title", "Two rules, same page.", S => S.bg === "#13221c" && S.col === "#ffffff"] ], () => done(2));
+/* ---------- 03 · JS ---------- */
+let clicked = false;
+lab(3, [
+  {id:"hobby", label:"My hobby (what the button will show)", type:"text", placeholder:"Drawing robots", max:"60"},
+  {id:"predict", label:"Before you click: what will happen?", type:"opts", opts:[["", "—"], ["text", "My hobby appears under the button"], ["reload", "The page reloads"], ["nothing", "Nothing, the button is just a picture"]]}
+], 3, [
+  ["Write your hobby and find it in the script", "It is inside the quotes, in the line that lights up.", S => S.hobby.trim().length > 1],
+  ["Make a prediction before clicking", "", S => !!S.predict],
+  ["Now click “Show my hobby” in the page and compare", "What happened? The text appeared: the button changed one element, nothing else.", (S, d) => S.predict && clicked && txt(d, "#hobby").length > 1]
+], () => done(2), (d, check) => { const b = d.getElementById("go"); if (b) b.addEventListener("click", () => { clicked = true; setTimeout(check, 50); }); });
 
-/* ---------- 04 ---------- */
-lab(4, "l4", [
-  {id:"mode", label:"What the button does", type:"opts", value:"count", opts:[["count", "count +1"], ["msg", "show a message"], ["check", "check an answer"]]},
-  {id:"label", label:"Button text", type:"text", value:"Click"},
-  {id:"msg", label:"Message / ✓ text", type:"text", value:"Bravo!"},
-  {id:"ans", label:"Right answer (check mode)", type:"text", value:"mangeons"}
-], S => ["<!doctype html>", "<html>", "<body>",
-  ...(S.mode === "check" ? ['  <p>Nous (manger) → <input id="ans"></p>'] : []),
-  [`  <button id="go">${S.label || "Click"}</button>`, "label"],
-  '  <p id="out"></p>',
-  "", "<script>",
-  ...(S.mode === "count" ? [["  let count = 0;                       // a variable remembers", "mode"], ['  document.getElementById("go").onclick = () => {   // an event listens', "mode"], ["    count = count + 1;", "mode"], ['    document.getElementById("out").textContent = count;', "mode"], ["  };", "mode"]] : []),
-  ...(S.mode === "msg" ? [['  document.getElementById("go").onclick = () => {   // an event listens', "mode"], [`    document.getElementById("out").textContent = "${S.msg}";`, "msg"], ["  };", "mode"]] : []),
-  ...(S.mode === "check" ? [['  document.getElementById("go").onclick = () => {   // an event listens', "mode"], ['    let answer = document.getElementById("ans").value;', "mode"], [`    if (answer === "${S.ans}") {                 // an if decides`, "ans"], [`      document.getElementById("out").textContent = "✓ ${S.msg}";`, "msg"], ["    } else {", "mode"], ['      document.getElementById("out").textContent = "✗ Essaie encore";', "mode"], ["    }", "mode"], ["  };", "mode"]] : []),
-  "<\/script>", "</body>", "</html>"],
-[ ["Count mode: click the button 3 times in the page. Find the variable.", "let count = 0 is the box; count + 1 fills it.", (S, d) => { if (S.mode !== "count") return false; const b = d.querySelector("#go"), o = d.querySelector("#out"); b.click(); b.click(); b.click(); return o.textContent === "3"; }],
-  ["Message mode: change the message and the button text", "", S => S.mode === "msg" && S.msg !== "Bravo!" && S.label !== "Click"],
-  ["Check mode: type the right answer in the page, then a wrong one", "The if sends you to ✓, the else to ✗: your Conjugueur works like this.", (S, d) => { if (S.mode !== "check") return false; const i = d.querySelector("#ans"), b = d.querySelector("#go"), o = d.querySelector("#out"); i.value = S.ans; b.click(); const ok = /✓/.test(o.textContent); i.value = S.ans + "x"; b.click(); return ok && /✗/.test(o.textContent); }] ], () => done(3));
-
-/* ---------- 05 ---------- */
-try { let n = 0; for (let i = 0; i < localStorage.length; i++) if (/^ch\d+-/.test(localStorage.key(i))) n++; $("#lsCount").textContent = "Proof: this browser is holding " + n + " saved things from this course right now, on this device. Log in on another computer and they come from the cloud instead."; } catch(e){}
-X.sort($("#sort5"), [
-  ["The answers you tick in this quiz, before you log in", "dev", "They sit in this browser's localStorage."],
-  ["Your app from chapter 8, in “My folder”", "cloud", "It was uploaded to a database on a server, so you can open it from any device."],
-  ["A story you typed in ChatGPT and never copied", "no", "Close the chat, and the page does not keep it for you."],
-  ["Your login, so the course knows who you are", "cloud", "Accounts live on the server; the browser only keeps a key to it."],
-  ["The photo of your project on your mother's phone", "dev", "On that phone only, until someone uploads it somewhere."],
-  ["Your website, after you publish it in section 07", "cloud", "On the server, with an address anyone can open."]
-], [["dev", "📱 This device"], ["cloud", "☁️ The cloud"], ["no", "🗑️ Nowhere"]], $("#s5"), ok => { if (ok >= 4) done(4); });
-
-/* ---------- 06 ---------- */
-const T6 = b => `Role: You are a web developer helping a grade 7 student build their first personal website.
-
-Task: Write ONE complete HTML file (HTML + CSS + JavaScript in the same file) for my website.
-
-Context:
-- My first name: ${b.name || "[my first name]"}. Use only my first name, nowhere else.
-- About me: ${b.about || "[one sentence about me]"}
-- Sections, in this order: a hero with my name and the sentence; "My creations" with 3 cards: ${[b.c1, b.c2, b.c3].filter(x => (x || "").trim()).join("; ") || "[three creations]"}; a "Contact" section with only a button that says "Say hi" and shows a thank-you message when clicked (no email, no phone).
-- Look: ${b.look || "[the look I want]"}. Must look good on a phone.
-- Pictures: use coloured boxes with an emoji instead of real photos.
-
-Output format:
-- The full code in ONE block, nothing outside it, starting with <!doctype html>.
-- Then 3 short lines: where my name is in the code, where the colours are, where the 3 cards are.
-- No external files, no internet connection needed, English.`;
-const B = X.form($("#brief6"), "brief", [
-  ["name", "My first name", "Sami"],
-  ["about", "One sentence about me", "I am in grade 7 and I love football and drawing", 2],
-  ["c1", "Creation 1 I want to show", "My AI commercial poster (chapter 6)"],
-  ["c2", "Creation 2", "My trained AI that recognises drawings (chapter 3)"],
-  ["c3", "Creation 3", "My school app (chapter 8)"],
-  ["look", "The look I want", "dark blue and gold, big titles, rounded cards"]
-], render6);
-function render6(b){ $("#out6").textContent = T6(b); const ok = (b.name || "").trim() && (b.c1 || "").trim(); $("#copy6").disabled = !ok; $("#msg6").textContent = ok ? "Ready." : "At least your name and one creation."; }
-$("#copy6").onclick = () => copy(T6(B), $("#out6"), "ChatGPT or Gemini");
-
-const SITE = Object.assign({code:"", orig:""}, store.get("site") || {});
-const code6 = $("#code6"); code6.value = SITE.code;
-const isHtml = c => /<html|<body|<!doctype/i.test(c);
-const clean = c => { c = String(c || "").trim(); const m = c.match(/```(?:html)?\s*([\s\S]*?)```/i); if (m) c = m[1].trim(); return c; };
-code6.addEventListener("input", () => { SITE.code = code6.value; store.set("site", SITE); });
-$("#run6").onclick = () => {
-  const c = clean(code6.value); if (!isHtml(c)){ K.toast("Paste the AI's code first."); return; }
-  if (!SITE.orig) SITE.orig = c; /* the first version is what the AI gave: the 3 changes are measured against it */
-  SITE.code = c; store.set("site", SITE); code6.value = c;
-  const f = $("#box6"); f.hidden = false; f.srcdoc = c; $("#runMsg6").textContent = "Running. Now change 3 things in the code and run again.";
-};
-const parse = c => new DOMParser().parseFromString(c || "", "text/html");
-const st6 = store.get("t6ok") || [false, false, false];
-const T6L = [["Change the main title", "Find the <h1> and change its words.", (o, n) => txt(o, "h1") && txt(n, "h1") !== txt(o, "h1")],
-  ["Change one colour in the CSS", "Find a colour in <style> (a name or a #code) and replace it.", (o, n, oc, nc) => { const cols = s => (s.match(/#[0-9a-f]{3,8}\b|\b(red|blue|green|gold|white|black|navy|orange|purple|pink|teal|gray|grey)\b/gi) || []).join(","); return cols(oc) && cols(oc) !== cols(nc); }],
-  ["Add one more item somewhere: a card, a list item or a paragraph", "Copy an element and paste it, then change its words.", (o, n) => n.querySelectorAll("p,li,div").length > o.querySelectorAll("p,li,div").length]];
-$("#t6").replaceChildren(...T6L.map(([t, how], i) => el("li", {class:st6[i] ? "ok" : ""}, el("b", null, st6[i] ? "✓" : String(i + 1)), el("span", null, t, el("span", {class:"how"}, how)))));
-$("#box6").addEventListener("load", () => {
-  if (!SITE.orig) return; const o = parse(SITE.orig), n = parse(SITE.code);
-  T6L.forEach(([, , fn], i) => { let ok = false; try { ok = !!fn(o, n, SITE.orig, SITE.code); } catch(e){} if (ok && !st6[i]){ st6[i] = true; const li = $("#t6").children[i]; li.classList.add("ok"); li.querySelector("b").textContent = "✓"; } });
-  store.set("t6ok", st6); if (st6.every(Boolean)) done(5);
-});
-if (SITE.code && isHtml(SITE.code)){ $("#box6").hidden = false; $("#box6").srcdoc = SITE.code; }
-/* the website shows the creations already in the folder: a gallery is added at the end of the page (and replaced on each save) */
-const LABELS = {license:"My AI Driving License", big:"My advertisement poster", video:"My AI commercial", smart:"My first smart system", app1:"My app · Version 1", page:"My school app"};
-function withGallery(code, files){
-  const fs = (files || []).filter(f => LABELS[f.slot]); if (!fs.length) return code;
-  const esc = x => String(x).replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
-  const card = f => { const u = F.url(f.path), l = F.link(f), t = esc(LABELS[f.slot]);
-    const media = /^image\//.test(f.mime || "") ? `<img src="${u}" alt="${t}" loading="lazy">` : /^video\//.test(f.mime || "") ? `<video src="${u}" controls preload="metadata"></video>` : `<div class="evg-ico">🧩</div>`;
-    return `<a class="evg-card" href="${l}" target="_blank" rel="noopener">${media}<span>${t}</span></a>`; };
-  const html = `<!-- evg-gallery --><section class="evg-gallery"><style>.evg-gallery{font-family:system-ui,sans-serif;padding:32px 16px;background:#13221c;color:#f4f6f2}.evg-gallery h2{margin:0 0 4px;font-size:26px}.evg-gallery p{margin:0 0 16px;opacity:.75}.evg-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.evg-card{display:block;background:#1f3129;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}.evg-card img,.evg-card video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}.evg-ico{display:grid;place-items:center;aspect-ratio:4/3;font-size:44px;background:#2a3f35}.evg-card span{display:block;padding:10px 12px;font-weight:700;font-size:14px}</style><h2>My AI creations</h2><p>Made in the AI Creators course, Evergreen School.</p><div class="evg-grid">${fs.map(card).join("")}</div></section><!-- /evg-gallery -->`;
-  code = code.replace(/<!-- evg-gallery -->[\s\S]*?<!-- \/evg-gallery -->/, "");
-  return /<\/body>/i.test(code) ? code.replace(/<\/body>/i, html + "\n</body>") : code + html;
+/* ---------- 04 · where is my page ---------- */
+const fileName = () => S.picData ? "photo.jpg" : S.pic;
+const lab4 = lab(4, [
+  {id:"filename", label:"Rename the picture file in the folder", type:"opts", opts:[]},
+  {id:"src", label:"src written in index.html", type:"opts", opts:[]}
+], 4, [
+  ["Rename the picture file: what happens to the page?", "The file changed its name, but index.html still asks for the old one.", S => S.filename !== fileName() && S.src !== S.filename],
+  ["Fix the src so the page finds the picture again", "The name in src must be exactly the name of the file.", S => S.filename !== fileName() && S.src === S.filename]
+], () => done(3));
+function files4(){
+  const base = fileName(), alt = "my-" + base;
+  const K4 = $("#k4");
+  K4.querySelector("[data-knob=filename] .opts").replaceChildren(...[[base, base], [alt, alt]].map(([v, l]) => el("button", {type:"button", "data-v":v, "aria-pressed":String(S.filename === v), onclick:() => lab4.set("filename", v)}, "📄 " + l)));
+  K4.querySelector("[data-knob=src] .opts").replaceChildren(...[[base, base], [alt, alt]].map(([v, l]) => el("button", {type:"button", "data-v":v, "aria-pressed":String(S.src === v), onclick:() => lab4.set("src", v)}, l)));
+  let box = K4.querySelector(".files"); if (!box){ box = el("div", {class:"files"}); K4.append(el("div", {class:"knob"}, el("b", null, "Files in my folder"), box)); }
+  box.replaceChildren(el("div", null, "📄 index.html"), el("div", {class:S.src === S.filename ? "" : "bad"}, "🖼️ " + S.filename, el("small", {class:"muted"}, S.src === S.filename ? " · found" : " · index.html asks for " + S.src)));
 }
-/* save to the folder */
-const fileOf = (c, name) => new File([c], name, {type:"text/html"});
+files4(); document.addEventListener("page-changed", files4);
+X.keep($("#exit4"), "exit4");
+
+/* ---------- 05 · save ---------- */
+const LABELS = {license:"My AI Driving License", big:"My advertisement poster", video:"My AI commercial", smart:"My first smart system"};
+function withExtras(code, files){
+  const fs = (files || []);
+  const app = fs.find(f => f.slot === "app1" || f.slot === "app2"), app2 = fs.find(f => f.slot === "app2");
+  code = code.replace(/<!-- evg-app -->[\s\S]*?<!-- \/evg-app -->/, "").replace(/<!-- evg-gallery -->[\s\S]*?<!-- \/evg-gallery -->/, "");
+  let add = "";
+  if (app){ const a = app2 || app; add += `<!-- evg-app --><p style="margin:24px 0 0;text-align:center"><a href="${F.link(a)}" target="_blank" rel="noopener" style="display:inline-block;background:#1E7A55;color:#fff;font:700 18px system-ui,sans-serif;padding:14px 22px;border-radius:12px;text-decoration:none">Essayer mon application →</a></p><!-- /evg-app -->`; }
+  const gal = fs.filter(f => LABELS[f.slot]);
+  if (gal.length){
+    const card = f => { const u = F.url(f.path), l = F.link(f), t = esc(LABELS[f.slot]);
+      const media = /^image\//.test(f.mime || "") ? `<img src="${u}" alt="${t}" loading="lazy">` : /^video\//.test(f.mime || "") ? `<video src="${u}" controls preload="metadata"></video>` : `<div class="evg-ico">🧩</div>`;
+      return `<a class="evg-card" href="${l}" target="_blank" rel="noopener">${media}<span>${t}</span></a>`; };
+    add += `<!-- evg-gallery --><section class="evg-gallery"><style>.evg-gallery{font-family:system-ui,sans-serif;margin-top:24px;padding:28px 16px;background:#13221c;color:#f4f6f2;border-radius:16px}.evg-gallery h2{margin:0 0 4px;font-size:24px}.evg-gallery p{margin:0 0 14px;opacity:.75}.evg-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.evg-card{display:block;background:#1f3129;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}.evg-card img,.evg-card video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}.evg-ico{display:grid;place-items:center;aspect-ratio:4/3;font-size:44px;background:#2a3f35}.evg-card span{display:block;padding:10px 12px;font-weight:700;font-size:14px}</style><h2>My AI creations</h2><p>Made in the AI Creators course, Evergreen School.</p><div class="evg-grid">${gal.map(card).join("")}</div></section><!-- /evg-gallery -->`;
+  }
+  return /<\/body>/i.test(code) ? code.replace(/<\/body>/i, add + "\n</body>") : code + add;
+}
+const finalCode = () => preview(page(4));
+function drawFinal(){ $("#final5").srcdoc = finalCode(); }
+drawFinal(); document.addEventListener("page-changed", drawFinal);
 if (F && F.on && F.on()){
-  const box = $("#slotSite"); box.replaceChildren(el("button", {class:"btn", type:"button", onclick:async () => {
-    const c = clean(code6.value); if (!isHtml(c)){ K.toast("Run your website first."); return; }
-    const m = box.querySelector(".fmsg") || box.appendChild(el("p", {class:"fmsg"}));
-    let out = c;
-    try { const fs = await F.list(true); out = withGallery(c, fs); } catch(e){}
-    try { await F.upload(fileOf(out, "site.html"), "site", "My website"); m.textContent = "✓ Saved in your folder!"; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files")); url7(); } catch(e){ m.textContent = "Could not save: " + (e.message || e); m.className = "fmsg bad"; }
-  }}, "💾 Save my website to my folder"));
-} else $("#slotSite").replaceChildren(el("p", {class:"muted"}, "Log in to save your website to your folder."));
-
-/* ---------- 07 ---------- */
-async function url7(){
-  if (!(F && F.on && F.on())) return;
-  let fs = []; try { fs = await F.list(true); } catch(e){ return; }
-  const f = fs.find(x => x.slot === "site"); if (!f) return;
-  const u = F.link(f); $("#urlNone").hidden = true; $("#urlBox").hidden = false; $("#url7").textContent = u; $("#openUrl").href = u;
-  $("#copyUrl").onclick = () => copy(u, $("#url7"), "a message to your family");
-  done(6);
-}
-url7();
-X.form($("#pitch7"), "pitch", [["p1", "1 · What my website is", "My website shows my 3 best AI creations…"], ["p2", "2 · How it is made", "It is one HTML file: HTML for the parts, CSS for the look, JavaScript for the button…", 2], ["p3", "3 · Where it lives and where my data is", "It is on a server, so you can open it on your phone. My files are in my folder in the cloud…", 2], ["p4", "4 · The 3 things I changed by hand", "The title, the colours and…", 2]]);
-K.checklist("show7", [["I opened my website on a phone", "Not on this computer: on a phone, from the address."], ["A friend tested the Say hi button", ""], ["I can say what HTML, CSS and JavaScript each do", "In one sentence each."], ["I rehearsed my 2-minute presentation once", "Out loud, with a timer."]]);
-X.badge($("#badge7"), "🌐", "Web Builder", "You can read a web page, change it, and publish one that lives on a server.");
-
+  const box = $("#slotSite");
+  const b = el("button", {class:"btn", type:"button"}, "💾 Save my page to my folder");
+  b.onclick = async () => {
+    b.disabled = true; const m = box.querySelector(".fmsg") || box.appendChild(el("p", {class:"fmsg"}));
+    let code = finalCode(); try { code = withExtras(code, await F.list(true)); } catch(e){}
+    try { await F.upload(new File([code], "site.html", {type:"text/html"}), "site", "My page"); m.textContent = "✓ Saved! Your page is in your folder."; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files")); done(4); X.badge($("#badge5"), "🌐", "Web Builder", "You made a web page: HTML for the parts, CSS for the look, JavaScript for the button, and you know where its files live."); }
+    catch(e){ m.textContent = "Could not save: " + (F.MSG[e.code] || e.message || e.code || e); m.className = "fmsg bad"; }
+    b.disabled = false;
+  };
+  box.replaceChildren(b);
+} else $("#slotSite").replaceChildren(el("p", {class:"muted"}, "Log in from the class link to save your page to your folder."));
+if ((store.get("prog") || [])[4]) X.badge($("#badge5"), "🌐", "Web Builder", "You made a web page: HTML for the parts, CSS for the look, JavaScript for the button, and you know where its files live.");
+window.EVG_PAGE = {code:finalCode, withExtras};
 K.start();
 })();
 </script>
