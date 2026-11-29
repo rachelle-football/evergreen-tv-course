@@ -242,7 +242,8 @@ const CH = [
   {n:8, t:"Reinvent the School: Discover", s:"8", f:"ch14.html", learn:"Be a school detective, find the root cause, and plan your project: your innovation brief", lists:[["ch14-prog",6]]},
   {n:9, t:"Reinvent the School: Build", s:"9", f:"ch15.html", learn:"Design, build and test a real app for your school problem, then make Version 2", lists:[["ch15-prog",6]]},
   {n:10, t:"The Future of Our Planet", s:"10", f:"ch16.html", learn:"Collect data, analyse it with AI, and plan your impact", lists:[["ch16-prog",5]]},
-  {n:11, t:"Final Showcase", s:"11", f:"ch9.html", learn:"Your AI Portfolio, a live 3-minute pitch of your app, and the awards", lists:[["ch9-rehearse",4]], extra: d => (pj(d["ch9-pitch"]) && Object.values(pj(d["ch9-pitch"])).filter(v => (v || "").trim()).length >= 3 ? 1 : 0) + (d["ch9-job"] ? 1 : 0), of:2}
+  {n:11, t:"Final Showcase", s:"11", f:"ch9.html", learn:"Your AI Portfolio, a live 3-minute pitch of your app, and the awards", lists:[["ch9-rehearse",4]], extra: d => (pj(d["ch9-pitch"]) && Object.values(pj(d["ch9-pitch"])).filter(v => (v || "").trim()).length >= 3 ? 1 : 0) + (d["ch9-job"] ? 1 : 0), of:2},
+  {n:12, t:"My First Apps", s:"12", f:"ch17.html", learn:"Invent and build your own first apps with AI: one invention per page", lists:[["ch17-prog",1]]}
 ];
 function pj(v){ if (v == null) return null; if (typeof v !== "string") return v; try { return JSON.parse(v); } catch(e){ return v; } }
 function progress(d){ return CH.map(c => { let done = 0, total = c.of || 0; c.lists.forEach(([k, n]) => { total += n; const a = pj(d[k]); if (Array.isArray(a)) done += a.filter(Boolean).length; }); if (c.extra) done += c.extra(d); return total ? Math.min(100, Math.round(done / total * 100)) : 0; }); }
@@ -289,8 +290,8 @@ function renderHome(){
   const lastI = pr.reduce((a, v, i) => v > 0 ? i : a, -1), next = lastI < 0 ? CH[0] : pr[lastI] < 100 ? CH[lastI] : CH[Math.min(lastI + 1, CH.length - 1)];
   $("#app").replaceChildren(
     el("section", {class:"welcome"},
-      el("div", null, el("span", {class:"tag"}, "11 chapters"), el("h1", null, ACC ? "Hi " + ACC.name + "!" : "AI Creators"),
-        el("p", {class:"lead"}, seg ? "Your project: " + seg + ". Every chapter adds one piece to your page of the team website." : "11 chapters to understand, use and question AI, and to build something real.")),
+      el("div", null, el("span", {class:"tag"}, "12 chapters"), el("h1", null, ACC ? "Hi " + ACC.name + "!" : "AI Creators"),
+        el("p", {class:"lead"}, seg ? "Your project: " + seg + ". Every chapter adds one piece to your page of the team website." : "12 chapters to understand, use and question AI, and to build something real.")),
       el("div", {class:"card total"}, el("span", {class:"tag"}, "Your course"), el("b", null, all + "%"), el("div", {class:"bar"}, el("i", {style:"width:" + all + "%"})),
         el("a", {class:"btn", href:next.f}, (all === 100 ? "All done! Review Chapter " : all ? "Continue: Chapter " : "Start: Chapter ") + next.n))),
     el("div", {class:"chapters"}, ...CH.map((c, i) => el("a", {class:"ch" + (pr[i] === 100 ? " done" : ""), href:c.f},

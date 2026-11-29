@@ -2,7 +2,7 @@
    Only for logged-in students (the teacher showing the course on the board is never blocked). */
 (function(){
   const CH = +((location.pathname.match(/ch(\d+)\.html/) || [])[1] || 0);
-  const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 14:8, 15:9, 16:10, 9:11})[n] || n; /* file number → chapter number (AI Creators, 11 chapters) */
+  const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 14:8, 15:9, 16:10, 9:11, 17:12})[n] || n; /* file number → chapter number (AI Creators, 12 chapters) */
   /* after:n = a student cannot go past segment n until "need" is done */
   const RULES = {
     11:[{after:4, need:["pics"]}],
