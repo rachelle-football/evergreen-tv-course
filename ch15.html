@@ -778,7 +778,7 @@ function slotBox(box, s, onDone){
 function plan(){
   const kinds = ["big"], K = window.PICKINDS || {};
   return kinds.map(k => ({slot:k, label:k === "big" ? "My Advertisement Poster" : (K[k] && K[k].label) || k, ch:11, accept:"image/*"})).concat([
-    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}]);
+    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}, {slot:"site", label:"My website", ch:18, accept:".html,text/html"}]);
 }
 function folder(box, now){
   async function draw(){

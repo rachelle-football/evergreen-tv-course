@@ -570,7 +570,7 @@ img.fprev{background:var(--paper)}
     <p class="lead" style="margin:6px 0 10px">Edit the code in the box above and run again. The checks compare your new version with what the AI gave you.</p>
     <ul class="tasks" id="t6"></ul>
   </div>
-  <div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><span class="tag">Save it</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Your website goes into your folder, like your app in chapter 8.</p><div id="slotSite"></div></div>
+  <div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><span class="tag">Save it</span><p class="muted" style="margin:4px 0 8px;font-size:15px">Your website goes into your folder, like your app in chapter 8. The app adds a gallery at the end of it with the creations already in your folder: poster, commercial, smart system, app.</p><div id="slotSite"></div></div>
     <div class="card idea"><span class="tag">If the AI's code does not run</span><p style="margin:6px 0 0">Tell it: <i>"The page is blank in the browser. Give me the complete file again in one block."</i> Then paste again.</p></div></div>
 </section>
 
@@ -781,7 +781,7 @@ function slotBox(box, s, onDone){
 function plan(){
   const kinds = ["big"], K = window.PICKINDS || {};
   return kinds.map(k => ({slot:k, label:k === "big" ? "My Advertisement Poster" : (K[k] && K[k].label) || k, ch:11, accept:"image/*"})).concat([
-    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}]);
+    {slot:"license", label:"My AI Driving License", ch:13, accept:"image/png"}, {slot:"video", label:"My AI Commercial", ch:11, accept:"video/*"}, {slot:"smart", label:"My First Smart System", ch:12, accept:".html,text/html"}, {slot:"app1", label:"My app · Version 1", ch:15, accept:".html,text/html"}, {slot:"page", label:"My school app", ch:15, accept:".html,text/html"}, {slot:"site", label:"My website", ch:18, accept:".html,text/html"}]);
 }
 function folder(box, now){
   async function draw(){
@@ -1182,13 +1182,27 @@ $("#box6").addEventListener("load", () => {
   store.set("t6ok", st6); if (st6.every(Boolean)) done(5);
 });
 if (SITE.code && isHtml(SITE.code)){ $("#box6").hidden = false; $("#box6").srcdoc = SITE.code; }
+/* the website shows the creations already in the folder: a gallery is added at the end of the page (and replaced on each save) */
+const LABELS = {license:"My AI Driving License", big:"My advertisement poster", video:"My AI commercial", smart:"My first smart system", app1:"My app · Version 1", page:"My school app"};
+function withGallery(code, files){
+  const fs = (files || []).filter(f => LABELS[f.slot]); if (!fs.length) return code;
+  const esc = x => String(x).replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
+  const card = f => { const u = F.url(f.path), l = F.link(f), t = esc(LABELS[f.slot]);
+    const media = /^image\//.test(f.mime || "") ? `<img src="${u}" alt="${t}" loading="lazy">` : /^video\//.test(f.mime || "") ? `<video src="${u}" controls preload="metadata"></video>` : `<div class="evg-ico">🧩</div>`;
+    return `<a class="evg-card" href="${l}" target="_blank" rel="noopener">${media}<span>${t}</span></a>`; };
+  const html = `<!-- evg-gallery --><section class="evg-gallery"><style>.evg-gallery{font-family:system-ui,sans-serif;padding:32px 16px;background:#13221c;color:#f4f6f2}.evg-gallery h2{margin:0 0 4px;font-size:26px}.evg-gallery p{margin:0 0 16px;opacity:.75}.evg-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.evg-card{display:block;background:#1f3129;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}.evg-card img,.evg-card video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}.evg-ico{display:grid;place-items:center;aspect-ratio:4/3;font-size:44px;background:#2a3f35}.evg-card span{display:block;padding:10px 12px;font-weight:700;font-size:14px}</style><h2>My AI creations</h2><p>Made in the AI Creators course, Evergreen School.</p><div class="evg-grid">${fs.map(card).join("")}</div></section><!-- /evg-gallery -->`;
+  code = code.replace(/<!-- evg-gallery -->[\s\S]*?<!-- \/evg-gallery -->/, "");
+  return /<\/body>/i.test(code) ? code.replace(/<\/body>/i, html + "\n</body>") : code + html;
+}
 /* save to the folder */
 const fileOf = (c, name) => new File([c], name, {type:"text/html"});
 if (F && F.on && F.on()){
   const box = $("#slotSite"); box.replaceChildren(el("button", {class:"btn", type:"button", onclick:async () => {
     const c = clean(code6.value); if (!isHtml(c)){ K.toast("Run your website first."); return; }
     const m = box.querySelector(".fmsg") || box.appendChild(el("p", {class:"fmsg"}));
-    try { await F.upload(fileOf(c, "site.html"), "site", "My website"); m.textContent = "✓ Saved in your folder!"; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files")); url7(); } catch(e){ m.textContent = "Could not save: " + (e.message || e); m.className = "fmsg bad"; }
+    let out = c;
+    try { const fs = await F.list(true); out = withGallery(c, fs); } catch(e){}
+    try { await F.upload(fileOf(out, "site.html"), "site", "My website"); m.textContent = "✓ Saved in your folder!"; m.className = "fmsg ok"; document.dispatchEvent(new CustomEvent("evg-files")); url7(); } catch(e){ m.textContent = "Could not save: " + (e.message || e); m.className = "fmsg bad"; }
   }}, "💾 Save my website to my folder"));
 } else $("#slotSite").replaceChildren(el("p", {class:"muted"}, "Log in to save your website to your folder."));
 
