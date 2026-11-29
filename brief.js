@@ -2,7 +2,7 @@
    a reminder at the top of every mission, and the project strip (what you have, what you make today). */
 (function(){
   const CH = +((location.pathname.match(/ch(\d+)\.html/) || [])[1] || 0);
-  const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 14:8, 15:9, 16:10, 9:11, 17:12})[n] || n; /* file number → chapter number (AI Creators, 12 chapters) */
+  const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 15:8, 18:9, 17:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
   const B = {
     1:{goal:"Discover what AI really is, and choose your part of the project.",
        make:[["🧭", "Your team and your part"], ["💡", "Your first idea for it"]],
@@ -29,6 +29,8 @@
        missions:{3:"Your output: your own analysis, and a check of the AI's numbers.", 4:"Your output: a realistic target and its impact over one school year.", 5:"Your output: 3 solutions compared, and your decision.", 6:"Your output: your Planet Impact Report."}},
     9:{goal:"Show everything you created this year: your AI Portfolio and a live 3-minute pitch of your school app.", make:[], steps:[], done:"",
        missions:{2:"Your output: your AI Portfolio, with your 7 creations.", 3:"Your output: your 3-minute pitch notes, in 5 parts.", 4:"Your output: a rehearsed pitch, checked by a partner."}},
+    18:{goal:"See how HTML, CSS and JavaScript make a page, where it lives and where your data is, then build and publish your own website.", make:[], steps:[], done:"",
+       missions:{2:"Your output: a page with a title, a picture, a list, a link and a button, and you can name the tag of each.", 3:"Your output: the same page in six looks, including dark mode.", 4:"Your output: a button with a brain: count, message, or check an answer.", 6:"Your output: your website, built with AI and changed by hand in 3 places, saved in your folder.", 7:"Your output: your website's address, opened on a phone, and your 2-minute presentation."}},
     17:{goal:"Invente et construis tes premières applications avec l’IA : une invention par page.", make:[], steps:[], done:"",
        missions:{1:"Ton résultat : le prompt de ton Conjugueur, copié et collé dans ChatGPT ou Gemini, et ton test piège réussi."}}
   }[CH];

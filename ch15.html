@@ -463,7 +463,7 @@ ol.how{margin:8px 0 4px;padding-left:24px;display:grid;gap:6px;font-size:17px;li
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 9: Reinvent the School: Build</small></span></div>
+    <div class="bug"><span class="live"><i></i>LIVE</span><span>AI Creators <small>· EB7 · Chapter 8: Reinvent the School: Build</small></span></div>
     <div class="clock" aria-live="off">
       <span class="lbl muted">Segment time</span><b id="clock">05:00</b>
       <button class="ghost" id="clockBtn" type="button">Start</button>
@@ -553,7 +553,7 @@ ol.how{margin:8px 0 4px;padding-left:24px;display:grid;gap:6px;font-size:17px;li
     <p class="fb" id="chMsg" style="font-weight:700;margin:8px 0 0"></p>
   </div>
   <div class="card" style="margin-top:14px"><span class="tag">Step 3 · Save Version 1</span>
-    <p style="margin:6px 0 10px;font-size:17px">Your first working version. Keep it: at the Final Showcase you will show how it improved.</p>
+    <p style="margin:6px 0 10px;font-size:17px">Your first working version. Keep it: on your website (chapter 9) you will show how it improved.</p>
     <div class="row"><button class="btn" id="saveV1" type="button">💾 Save Version 1</button></div>
     <p class="fmsg" id="v1Msg"></p>
   </div>
@@ -600,7 +600,7 @@ ol.how{margin:8px 0 4px;padding-left:24px;display:grid;gap:6px;font-size:17px;li
 <section class="seg" id="seg-7" data-min="10" data-title="Does it solve it?" data-period="3" hidden>
   <div class="lower"><div class="no">07</div><div class="name"><h2>Does it solve the problem?</h2><p>Period 3 · 10 minutes · check your success criteria</p></div></div>
   <div class="card" id="succCard"></div>
-  <div class="card" style="margin-top:14px"><span class="tag">My folder</span><p style="margin:6px 0 10px;font-size:17px">Your two versions, ready for the Final Showcase.</p><div class="grid g2"><div id="slotV1"></div><div id="slotV2"></div></div></div>
+  <div class="card" style="margin-top:14px"><span class="tag">My folder</span><p style="margin:6px 0 10px;font-size:17px">Your two versions, ready for your website (chapter 9).</p><div class="grid g2"><div id="slotV1"></div><div id="slotV2"></div></div></div>
   <div id="appBadge" style="margin-top:14px"></div>
 </section>
 
@@ -696,7 +696,7 @@ window.PICKINDS = {
   inside:{label:"Inside view", help:"Step inside your design and look around.", camera:"from inside, looking out of a window", extra:"seen from inside, with lots of detail"}
 };
 window.F = (function(){
-const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 14:8, 15:9, 16:10, 9:11, 17:12})[n] || n; /* file number → chapter number (AI Creators, 12 chapters) */
+const DN = n => ({1:1, 13:2, 2:3, 3:4, 10:5, 11:6, 12:7, 15:8, 18:9, 17:10})[n] || n; /* file number → chapter number (AI Creators, 10 chapters) */
 const el = (t, a, ...k) => { const e = document.createElement(t); if (a) for (const n in a){ if (n.startsWith("on")) e.addEventListener(n.slice(2), a[n]); else if (n === "class") e.className = a[n]; else if (a[n] != null) e.setAttribute(n, a[n]); } k.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
 const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
 const ready = () => new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", () => r(), {once:true}));
