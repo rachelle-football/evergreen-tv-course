@@ -228,7 +228,11 @@ async function rpc(fn, args){
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
   if (!r.ok) throw {code: (j && j.message) || ("http_" + r.status)}; return j;
 }
-const ERR = c => ({wrong_login:"Wrong username or password. Check with your teacher.", too_many_tries:"Too many tries. Wait 10 minutes, then try again.", offline:"No internet connection. Check the Wi-Fi and try again.", teacher_exists:"A teacher account already exists. Log in instead.", too_short:"Username needs 3+ letters and password 6+ characters.", not_teacher:"Your teacher session ended. Log in again."})[c] || "Something went wrong (" + c + "). Try again.";
+/* teacher password reset by email: Supabase Auth sends the email; the teacher's app password is then changed with a signed-in token */
+const AUTH = async (path, body, bearer) => { let r; try { r = await fetch(C.url.replace(/\/+$/,"") + "/auth/v1/" + path, {method:"POST", headers:{"apikey":C.key, "Content-Type":"application/json", "Authorization":"Bearer " + (bearer || C.key)}, body:JSON.stringify(body)}); } catch(e){ throw {code:"offline"}; } const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){} if (!r.ok) throw {code:(j && (j.msg || j.error_description || j.message || j.error_code)) || ("http_" + r.status)}; return j; };
+const rpcAs = async (fn, args, bearer) => { let r; try { r = await fetch(C.url.replace(/\/+$/,"") + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":C.key, "Content-Type":"application/json", "Authorization":"Bearer " + bearer}, body:JSON.stringify(args || {})}); } catch(e){ throw {code:"offline"}; } const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){} if (!r.ok) throw {code:(j && j.message) || ("http_" + r.status)}; return j; };
+const APP_URL = location.origin + location.pathname;
+const ERR = c => ({no_teacher_email:"No recovery email is saved for the teacher account.", not_allowed:"This reset link is not valid any more. Ask for a new one.", email_not_set:"Type the recovery email first.", wrong_login:"Wrong username or password. Check with your teacher.", too_many_tries:"Too many tries. Wait 10 minutes, then try again.", offline:"No internet connection. Check the Wi-Fi and try again.", teacher_exists:"A teacher account already exists. Log in instead.", too_short:"Username needs 3+ letters and password 6+ characters.", not_teacher:"Your teacher session ended. Log in again."})[c] || "Something went wrong (" + c + "). Try again.";
 
 /* ---------- course data in this browser ---------- */
 const CH = [
@@ -321,8 +325,33 @@ function renderTeacher(){
     box.replaceChildren(el("h2", null, has ? "Teacher log in" : "First time: create the teacher account"), ...(has ? [] : [el("p", {class:"muted"}, "This happens once. Keep this password safe: it controls every student account.")]),
       el("form", {class:"form", onsubmit: async e => { e.preventDefault(); err.replaceChildren(); b.disabled = true;
         try { const t = await rpc(has ? "ailab_teacher_login" : "ailab_setup_teacher", {p_user:u.value.trim(), p_pass:p.value}); try { sessionStorage.setItem(TKEY, t); } catch(x) {} hub(t); }
-        catch(e2){ err.replaceChildren(el("div", {class:"fb no"}, ERR(e2.code))); b.disabled = false; } }}, u, p, b, err));
+        catch(e2){ err.replaceChildren(el("div", {class:"fb no"}, ERR(e2.code))); b.disabled = false; } }}, u, p, b, err),
+      ...(has ? [el("p", {class:"muted", style:"margin:14px 0 0;font-size:15px"}, el("a", {href:"#", onclick:e => { e.preventDefault(); forgot(box); }}, "Forgot your password? Reset it by email →"))] : []));
   }).catch(e => box.replaceChildren(el("div", {class:"fb no"}, ERR(e.code))));
+}
+function forgot(box){
+  const em = el("input", {type:"email", autocomplete:"email", placeholder:"The recovery email you saved in the hub", "aria-label":"Recovery email"}), err = el("div"), b = el("button", {class:"btn", type:"submit"}, "Send me a reset link");
+  box.replaceChildren(el("h2", null, "Reset the teacher password"), el("p", {class:"muted"}, "We email you a link. Open it on this computer, then choose a new password."),
+    el("form", {class:"form", onsubmit: async e => { e.preventDefault(); err.replaceChildren(); b.disabled = true;
+      try { await AUTH("recover", {email:em.value.trim().toLowerCase(), gotrue_meta_security:{}}); box.replaceChildren(el("h2", null, "Check your email"), el("p", null, "If that address is the saved recovery email, a message with a reset link is on its way. It can take a minute, and check the spam folder."), el("a", {class:"btn alt", href:"#teacher", onclick:() => setTimeout(route, 0)}, "← Back")); }
+      catch(e2){ err.replaceChildren(el("div", {class:"fb no"}, ERR(e2.code))); b.disabled = false; } }}, em, b, err), el("p", {style:"margin:14px 0 0"}, el("a", {href:"#teacher", onclick:() => setTimeout(route, 0)}, "← Back to log in")));
+}
+function renderReset(params){
+  const token = params.get("access_token");
+  const p1 = el("input", {type:"password", autocomplete:"new-password", placeholder:"New password (6+ characters)", "aria-label":"New password"}), p2 = el("input", {type:"password", autocomplete:"new-password", placeholder:"Again", "aria-label":"New password again"}), err = el("div"), b = el("button", {class:"btn", type:"submit"}, "Save the new password");
+  const box = el("section", {class:"card narrow"}, el("span", {class:"tag"}, "Teacher hub"), el("h2", null, "Choose a new teacher password"),
+    el("form", {class:"form", onsubmit: async e => { e.preventDefault(); err.replaceChildren(); if (p1.value.length < 6){ err.replaceChildren(el("div", {class:"fb no"}, "6 characters or more.")); return; } if (p1.value !== p2.value){ err.replaceChildren(el("div", {class:"fb no"}, "The two passwords are different.")); return; } b.disabled = true;
+      try { await rpcAs("ailab_reset_teacher_password", {p_pass:p1.value}, token); history.replaceState(null, "", APP_URL + "#teacher"); box.replaceChildren(el("h2", null, "Done"), el("p", null, "Your teacher password is changed. Log in with it."), el("a", {class:"btn", href:"#teacher", onclick:() => setTimeout(route, 0)}, "Log in →")); }
+      catch(e2){ err.replaceChildren(el("div", {class:"fb no"}, ERR(e2.code))); b.disabled = false; } }}, p1, p2, b, err));
+  $("#app").replaceChildren(box);
+}
+function recoveryCard(tok){
+  const em = el("input", {type:"email", autocomplete:"email", placeholder:"you@example.com", "aria-label":"Recovery email"}), out = el("div");
+  return el("div", {class:"card"}, el("span", {class:"tag"}, "Recovery email"), el("h3", null, "If you forget the teacher password"), el("p", {class:"muted", style:"margin:0 0 8px"}, "Save an email once. Then “Forgot your password?” on the log-in page sends you a reset link. Confirm the email when the first message arrives."),
+    el("div", {class:"row"}, em, el("button", {class:"btn", type:"button", onclick: async () => { const e = em.value.trim().toLowerCase(); if (!e){ out.replaceChildren(el("div", {class:"fb no"}, ERR("email_not_set"))); return; }
+      try { await rpc("ailab_set_teacher_email", {p_token:tok, p_email:e}); try { await AUTH("signup", {email:e, password:crypto.randomUUID() + "Aa1!", gotrue_meta_security:{}}); } catch(x){ if (!/already|registered|exists/i.test(x.code || "")) throw x; }
+        out.replaceChildren(el("div", {class:"fb ok"}, "Saved: " + e + ". A confirmation email is on its way (once): open it and click the link.")); }
+      catch(x){ out.replaceChildren(el("div", {class:"fb no"}, ERR(x.code))); } }}, "Save")), out);
 }
 function hub(tok){
   let list = [], filter = "", cards = [], open = null;
@@ -408,12 +437,12 @@ function hub(tok){
       el("button", {class:"ghost", type:"button", onclick:() => { rpc("ailab_logout", {p_token:tok}).catch(() => {}); try { sessionStorage.removeItem(TKEY); } catch(e) {} location.hash = ""; route(); }}, "Log out")),
     msg,
     el("div", {class:"card"}, el("span", {class:"tag"}, "Add students"), el("h3", null, "Create accounts for a class"), el("div", {class:"form"}, cls, names, el("div", {class:"row"}, el("button", {class:"btn", type:"button", onclick:create}, "Create accounts"), el("span", {class:"muted"}, "Usernames and passwords are made for you. No email needed.")))),
-    cardsOut, tableOut, foldersOut);
+    cardsOut, tableOut, foldersOut, recoveryCard(tok));
   load(); loadFolders();
 }
 
 /* ---------- routing ---------- */
-function route(){ top(); if (location.hash === "#teacher") return renderTeacher(); if (ON && !ACC) return renderLogin(); renderHome(); window.scrollTo(0, 0); }
+function route(){ top(); if (/access_token=/.test(location.hash)){ const q = new URLSearchParams(location.hash.slice(1)); if (q.get("type") === "recovery") return renderReset(q); } if (location.hash === "#teacher") return renderTeacher(); if (ON && !ACC) return renderLogin(); renderHome(); window.scrollTo(0, 0); }
 addEventListener("hashchange", route);
 (async function boot(){
   if (ON && ACC && location.hash !== "#teacher"){

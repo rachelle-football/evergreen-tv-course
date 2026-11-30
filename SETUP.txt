@@ -17,7 +17,13 @@ EVERGREEN TV AI COURSE - SETUP (about 20 minutes, once)
    - Settings > Pages > Deploy from a branch > main, / (root) > Save.
    - After 1-2 minutes: https://YOUR-NAME.github.io/evergreen-tv-course/
 
-4. FIRST DAY
+4. TEACHER PASSWORD RESET BY EMAIL (optional, 3 minutes)
+   - SQL Editor > New query > paste reset_email.sql > Run (not needed if you ran the full setup.sql above after Nov 2026).
+   - Authentication > URL Configuration > Site URL = your app address (step 3). Save.
+   - In the teacher hub, "Recovery email" > type your email > Save, then click the link in the confirmation email.
+   - From then on, "Forgot your password?" on the teacher log-in page emails you a reset link.
+
+5. FIRST DAY
    - Open the link with #teacher at the end, create your teacher account (once).
    - Type each class's names > Create accounts > give each student their card.
    - Students open the link, log in, and everything they do is saved to their account.
