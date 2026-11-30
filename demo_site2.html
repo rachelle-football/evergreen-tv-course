@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&family=Poppins:wght@400;600&display=swap">
+<style>
+  body { background: linear-gradient(160deg, #efe0ff, #d9c2ff 55%, #b79cff); color: #3b0764; font-family: Fredoka, cursive; margin: 0; padding: 40px 16px; line-height: 1.65; }
+  main { max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+  .top { background: linear-gradient(120deg, #ec4899, #db2777); height: 130px; }
+  img { width: 170px; height: 170px; object-fit: cover; border-radius: 200px; border: 6px solid #ffffff; display: block; margin: -85px auto 0; }
+  .inside { padding: 14px 30px 30px; text-align: left; }
+  h1 { color: #db2777; font-family: Fredoka, Fredoka, cursive; font-size: 36px; margin: 14px 0 2px; text-align: center; }
+  .sub { opacity: 0.6; margin: 0 0 22px; text-align: center; }
+  h2 { font-family: Fredoka, Fredoka, cursive; font-size: 22px; margin: 26px 0 10px; }
+  p { margin: 0 0 12px; }
+  .q { background: rgba(130,130,130,.12); border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; text-align: left; }
+  button { background: #ec4899; color: white; border: 0; border-radius: 8px; padding: 10px 16px; margin: 8px 8px 0 0; font: inherit; font-size: 16px; cursor: pointer; }
+  button:hover { opacity: 0.85; }
+  #score { display: inline-block; background: rgba(130,130,130,.15); padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(130,130,130,.3); font-size: 14px; opacity: 0.6; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"></div>
+  <img src="art-football.svg" alt="my picture">
+  <div class="inside">
+  <h1>Rami Ismail</h1>
+  <p class="sub">I am 13 years old.</p>
+  <h2>About me</h2>
+  <p>I love football and I draw robots. I am good at maths and I want to build games.</p>
+
+  <h2>How well do you know me?</h2>
+  <div id="quiz"></div>
+  <p id="score"></p>
+
+<script>
+  let score = 0;
+
+  // Question 1
+  question("My favourite food?", ["pizza", "rice", "fish"], (answer) => {
+    if (answer === "pizza") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 2
+  question("My favourite colour?", ["green", "blue", "red"], (answer) => {
+    if (answer === "blue") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 3
+  question("What I do in my free time?", ["tv", "sleep", "football"], (answer) => {
+    if (answer === "football") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 4
+  question("My favourite subject?", ["maths", "art", "french"], (answer) => {
+    if (answer === "maths") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 5
+  question("What I want to be when I grow up?", ["doctor", "pilot", "chef"], (answer) => {
+    if (answer === "pilot") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 6
+  question("The food I hate the most?", ["fries", "rice", "okra"], (answer) => {
+    if (answer === "okra") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // This part builds the buttons. One click = one answer.
+  function question(text, answers, check) {
+    const p = document.createElement("p"); p.className = "q"; p.innerHTML = "<b>" + text + "</b><br>";
+    answers.forEach((a) => {
+      const b = document.createElement("button"); b.textContent = a;
+      b.onclick = () => {                                   // an event listens
+        const mark = check(a);
+        b.textContent = a + " " + mark;
+        b.style.background = (mark === "✓") ? "blue" : "red";   // right = blue, wrong = red
+        document.getElementById("score").textContent = "Score: " + score + " / 6";
+      };
+      p.appendChild(b);
+    });
+    document.getElementById("quiz").appendChild(p);
+  }
+</script>
+  <footer>Made by Rami · AI Creators · Evergreen Community School</footer>
+  </div>
+</main>
+</body>
+</html>

@@ -3,28 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&family=Poppins:wght@400;600&display=swap">
 <style>
-  body { background: #dbeafe; color: #0c2340; font-family: 'Trebuchet MS', sans-serif; text-align: left; margin: 0; padding: 40px 16px; line-height: 1.6; }
-  main { max-width: 620px; margin: 0 auto; background: #ffffff; padding: 36px 32px; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,.10); }
-  h1 { color: #1e3a8a; font-size: 36px; margin: 0 0 6px; }
-  .sub { opacity: 0.65; margin: 0 0 20px; }
-  h2 { font-size: 22px; margin: 30px 0 10px; }
+  body { background: linear-gradient(160deg, #cfe9ff, #a6c8ff 55%, #7aa7ff); color: #0c2340; font-family: Nunito, system-ui, sans-serif; margin: 0; padding: 40px 16px; line-height: 1.65; }
+  main { max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+  .top { background: linear-gradient(120deg, #0891b2, #1e3a8a); height: 130px; }
+  img { width: 170px; height: 170px; object-fit: cover; border-radius: 200px; border: 6px solid #ffffff; display: block; margin: -85px auto 0; }
+  .inside { padding: 14px 30px 30px; text-align: left; }
+  h1 { color: #1e3a8a; font-family: Fredoka, Nunito, system-ui, sans-serif; font-size: 38px; margin: 14px 0 2px; text-align: center; }
+  .sub { opacity: 0.6; margin: 0 0 22px; text-align: center; }
+  h2 { font-family: Fredoka, Nunito, system-ui, sans-serif; font-size: 22px; margin: 26px 0 10px; }
   p { margin: 0 0 12px; }
-  img { width: 170px; height: 170px; object-fit: cover; max-width: 100%; border-radius: 200px; display: block; margin: 0 0 10px; }
-  button { background: #0891b2; color: white; border: 0; border-radius: 8px; padding: 10px 16px; margin: 4px 6px 4px 0; font-size: 16px; cursor: pointer; }
+  .q { background: rgba(130,130,130,.12); border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; text-align: left; }
+  button { background: #0891b2; color: white; border: 0; border-radius: 12px; padding: 10px 16px; margin: 8px 8px 0 0; font: inherit; font-size: 16px; cursor: pointer; }
   button:hover { opacity: 0.85; }
-  #score { font-weight: 700; margin-top: 16px; }
-  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.25); font-size: 14px; opacity: 0.6; }
+  #score:empty { display: none; }
+  #score { display: inline-block; background: rgba(130,130,130,.15); padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(130,130,130,.3); font-size: 14px; opacity: 0.6; text-align: center; }
 </style>
 </head>
 <body>
 <main>
+  <div class="top"></div>
+  <img src="art-school.svg" alt="my picture">
+  <div class="inside">
   <h1>Rami Ismail</h1>
   <p class="sub">I am 13 years old.</p>
-  <img src="plant.svg" alt="my picture">
   <h2>About me</h2>
-  <p>I love football and I draw robots. I am good at maths.</p>
-
+  <p>I love football and I draw robots. I am good at maths and I want to build games.</p>
 
   <h2>How well do you know me?</h2>
   <div id="quiz"></div>
@@ -71,7 +77,7 @@
 
   // This part builds the buttons. One click = one answer.
   function question(text, answers, check) {
-    const p = document.createElement("p"); p.innerHTML = "<b>" + text + "</b><br>";
+    const p = document.createElement("p"); p.className = "q"; p.innerHTML = "<b>" + text + "</b><br>";
     answers.forEach((a) => {
       const b = document.createElement("button"); b.textContent = a;
       b.onclick = () => {                                   // an event listens
@@ -86,6 +92,7 @@
   }
 </script>
   <footer>Made by Rami · AI Creators · Evergreen Community School</footer>
+  </div>
 </main>
 </body>
 </html>
