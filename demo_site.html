@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background: #dbeafe; color: #0c2340; font-family: 'Trebuchet MS', sans-serif; text-align: left; margin: 0; padding: 40px 16px; line-height: 1.6; }
+  main { max-width: 620px; margin: 0 auto; background: #ffffff; padding: 36px 32px; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,.10); }
+  h1 { color: #1e3a8a; font-size: 36px; margin: 0 0 6px; }
+  .sub { opacity: 0.65; margin: 0 0 20px; }
+  h2 { font-size: 22px; margin: 30px 0 10px; }
+  p { margin: 0 0 12px; }
+  img { width: 170px; height: 170px; object-fit: cover; max-width: 100%; border-radius: 200px; display: block; margin: 0 0 10px; }
+  button { background: #0891b2; color: white; border: 0; border-radius: 8px; padding: 10px 16px; margin: 4px 6px 4px 0; font-size: 16px; cursor: pointer; }
+  button:hover { opacity: 0.85; }
+  #score { font-weight: 700; margin-top: 16px; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.25); font-size: 14px; opacity: 0.6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rami Ismail</h1>
+  <p class="sub">I am 13 years old.</p>
+  <img src="plant.svg" alt="my picture">
+  <h2>About me</h2>
+  <p>I love football and I draw robots. I am good at maths.</p>
+
+
+  <h2>How well do you know me?</h2>
+  <div id="quiz"></div>
+  <p id="score"></p>
+
+<script>
+  let score = 0;
+
+  // Question 1
+  question("My favourite food?", ["pizza", "rice", "fish"], (answer) => {
+    if (answer === "pizza") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 2
+  question("My favourite colour?", ["green", "blue", "red"], (answer) => {
+    if (answer === "blue") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 3
+  question("What I do in my free time?", ["tv", "sleep", "football"], (answer) => {
+    if (answer === "football") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 4
+  question("My favourite subject?", ["maths", "art", "french"], (answer) => {
+    if (answer === "maths") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 5
+  question("What I want to be when I grow up?", ["doctor", "pilot", "chef"], (answer) => {
+    if (answer === "pilot") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // Question 6
+  question("The food I hate the most?", ["fries", "rice", "okra"], (answer) => {
+    if (answer === "okra") { score = score + 1; return "✓"; }   // right
+    else { return "✗"; }                                 // wrong
+  });
+
+  // This part builds the buttons. One click = one answer.
+  function question(text, answers, check) {
+    const p = document.createElement("p"); p.innerHTML = "<b>" + text + "</b><br>";
+    answers.forEach((a) => {
+      const b = document.createElement("button"); b.textContent = a;
+      b.onclick = () => {                                   // an event listens
+        const mark = check(a);
+        b.textContent = a + " " + mark;
+        b.style.background = (mark === "✓") ? "blue" : "red";   // right = blue, wrong = red
+        document.getElementById("score").textContent = "Score: " + score + " / 6";
+      };
+      p.appendChild(b);
+    });
+    document.getElementById("quiz").appendChild(p);
+  }
+</script>
+  <footer>Made by Rami · AI Creators · Evergreen Community School</footer>
+</main>
+</body>
+</html>
