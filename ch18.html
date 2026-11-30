@@ -474,6 +474,7 @@ img.fprev{background:var(--paper)}
 <section class="seg" id="seg-1" data-min="20" data-title="Make it yours · HTML" data-period="1">
   <div class="lower"><div class="no">01</div><div class="name"><h2>Make this page yours</h2><p>Period 1 · 20 minutes · HTML</p></div></div>
   <p class="big">Make this page yours. Change the sample name to your first name or nickname. Write two sentences about something you enjoy. Add a drawing or a picture you have permission to use. Save the page and open it in your browser.</p>
+  <p class="muted" style="margin:-6px 0 14px;font-size:15px">You do the first three here, in sections 01 to 04. You save the page in section 05.</p>
   <div class="card" style="margin-bottom:14px"><span class="tag">My page · the file and what the browser shows</span>
     <p class="lead" style="margin:6px 0 10px">Left: the controls (boxes and buttons). Middle: the file <code>index.html</code>. Right: the page, as the browser shows it. Each control changes <b>one line</b> of the file, and that line lights up in yellow.</p>
     <div class="lab" id="lab1"><div class="knobs" id="k1"></div><pre class="code" id="c1"></pre><iframe class="res" id="r1" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
@@ -505,10 +506,10 @@ img.fprev{background:var(--paper)}
 <!-- 3 JS -->
 <section class="seg" id="seg-3" data-min="20" data-title="JavaScript" data-period="2">
   <div class="lower"><div class="no">03</div><div class="name"><h2>JavaScript: a button that does something</h2><p>Period 2 · 20 minutes · predict, then test</p></div></div>
-  <p class="big">HTML and CSS are still. JavaScript makes the page <i>react</i>: when you click, something happens. Your page gets a button: <b>Show my hobby</b>.</p>
+  <p class="big">With HTML and CSS alone, a page just sits there. JavaScript makes it <i>react</i>: you click, and something happens. Your page gets a button: <b>Show my hobby</b>.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
-    <div class="card"><span class="tag">1 · An event listens</span><pre class="codebox sm">button.onclick = () =&gt; { … };</pre><p class="muted" style="font-size:15px;margin:6px 0 0">"When this button is clicked, do what is inside the braces."</p></div>
-    <div class="card"><span class="tag">2 · Then something changes</span><pre class="codebox sm">hobby.textContent = "…";</pre><p class="muted" style="font-size:15px;margin:6px 0 0">The text of an element is replaced. Nothing else on the page moves.</p></div>
+    <div class="card"><span class="tag">1 · An event listens</span><pre class="codebox sm">button.onclick = () =&gt; { … };</pre><p class="muted" style="font-size:15px;margin:6px 0 0">"When this button is clicked, do what is inside the curly brackets { }."</p></div>
+    <div class="card"><span class="tag">2 · Then something changes</span><pre class="codebox sm">hobby.textContent = "…";</pre><p class="muted" style="font-size:15px;margin:6px 0 0">The text of one element is replaced. Nothing else on the page changes. (In the file it is written in full: <code>document.getElementById("hobby")</code>.)</p></div>
   </div>
   <div class="card" style="margin-top:14px"><span class="tag">Predict, then test</span>
     <p class="lead" style="margin:6px 0 10px">Write your hobby. <b>Before you click</b>, predict what will happen. Then click the button in the page on the right and compare.</p>
@@ -520,7 +521,7 @@ img.fprev{background:var(--paper)}
 <!-- 4 where saved -->
 <section class="seg" id="seg-4" data-min="15" data-title="Where is my page?" data-period="2">
   <div class="lower"><div class="no">04</div><div class="name"><h2>Where is my page saved?</h2><p>Period 2 · 15 minutes · files and folders</p></div></div>
-  <p class="big">Your page is two files in one folder: <code>index.html</code> and your picture. The page finds the picture by its <b>file name</b>, written in <code>src</code>. Change one without the other, and the picture disappears.</p>
+  <p class="big">Your page is two files in one folder: <code>index.html</code> and your picture. The page finds the picture by its <b>file name</b>, written in <code>src</code>. Change one without the other, and the picture disappears. (When the app saves your page in section 05, it puts the picture inside the file, so you have one file to share.)</p>
   <div class="card"><span class="tag">My folder</span>
     <p class="lead" style="margin:6px 0 10px">Rename the picture file, watch what happens, then fix the <code>src</code> so the page finds it again.</p>
     <div class="lab" id="lab4"><div class="knobs" id="k4"></div><pre class="code" id="c4"></pre><iframe class="res" id="r4" title="My page" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
@@ -1016,7 +1017,7 @@ lab(1, [
   {id:"link", label:"A link (when you have something to link to)", type:"opts", opts:[["", "none"], ["https://www.wikipedia.org", "Wikipedia"], ["https://www.nasa.gov", "NASA"], ["https://scratch.mit.edu", "Scratch"]]}
 ], 1, [
   ["Change the sample name to yours", "It is inside <h1> … </h1>: the big title.", S => S.name.trim() && S.name.trim() !== "Sami"],
-  ["Write two sentences about something you enjoy", "Inside <p> … </p>: a paragraph.", S => S.intro.trim() !== "I love football. I draw every day." && (S.intro.match(/[.!?]/g) || []).length >= 2],
+  ["Write two sentences about something you enjoy", "Inside <p> … </p>: a paragraph.", S => S.intro.trim() !== "I love football. I draw every day." && ((S.intro.match(/[.!?]/g) || []).length >= 2 || S.intro.trim().split(/\s+/).length >= 8)],
   ["Choose a picture: find the <img> line and its src", "src = the name of the picture file.", (S, d) => { const i = d.querySelector("img"); return (S.picData || S.pic !== "plant.svg") && i && i.naturalWidth > 0; }],
   ["Add a link: where does href point?", "The address after href= is where the click goes.", (S, d) => !!d.querySelector("a[href^=https]")]
 ], () => done(0));
